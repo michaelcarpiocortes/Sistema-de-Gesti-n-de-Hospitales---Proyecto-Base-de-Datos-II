@@ -52,6 +52,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="MedicoUIL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MedicoUIL.Designer.cs">
+      <DependentUpon>MedicoUIL.cs</DependentUpon>
+    </Compile>
     <Compile Include="PacienteUIL.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -60,6 +66,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="MedicoUIL.resx">
+      <DependentUpon>MedicoUIL.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="PacienteUIL.resx">
       <DependentUpon>PacienteUIL.cs</DependentUpon>
     </EmbeddedResource>
