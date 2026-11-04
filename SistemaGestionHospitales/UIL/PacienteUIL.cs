@@ -55,11 +55,34 @@ namespace UIL
                 ePaciente.Genero = Convert.ToString(cboGenero.SelectedValue);
                 ePaciente.Telefono = txtTelefono.Text.Trim();
                 ePaciente.Direccion = txtDireccion.Text.Trim();
-                _PacienteBLL.InsertarPaciente(ePaciente);
-                MessageBox.Show("Paciente Agredado ",
-                    "Exito",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                if (dtpFechaNacimiento.Value.Date > DateTime.Today)
+                {
+                    MessageBox.Show(
+                        "La fecha de nacimiento no puede ser mayor a la fecha actual.",
+                        "Fecha inválida",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    dtpFechaNacimiento.Focus();
+                    return;
+                }
+                DialogResult respuesta = MessageBox.Show(
+                 "¿Está seguro de que desea registrar este paciente?",
+                "Confirmar registro",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+                );
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    _PacienteBLL.InsertarPaciente(ePaciente);
+                    MessageBox.Show("Paciente Agredado ",
+                        "Exito",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                
             }
             catch (Exception ex)
             {
@@ -86,7 +109,9 @@ namespace UIL
             cboGenero.ValueMember = "Genero";
             cboGenero.SelectedIndex = -1;
             cboGenero.Text = "Seleccione un Genero";
-        
+
+            dtpFechaNacimiento.MaxDate = DateTime.Today;
+
         }
 
         private void btnRegistrar_Click(object sender, EventArgs e)
@@ -115,11 +140,12 @@ namespace UIL
 
         private void cboHospitales_KeyDown(object sender, KeyEventArgs e)
         {
-
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                txtNombre.Focus();
+
+                if (cboHospitales.SelectedIndex != -1)
+                    txtNombre.Focus();
             }
         }
 
@@ -128,9 +154,10 @@ namespace UIL
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                txtPrimerApellido.Focus();
-            }
 
+                if (!string.IsNullOrWhiteSpace(txtNombre.Text))
+                    txtPrimerApellido.Focus();
+            }
         }
 
         private void txtPrimerApellido_KeyDown(object sender, KeyEventArgs e)
@@ -138,7 +165,9 @@ namespace UIL
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                txtSegundoApellido.Focus();
+
+                if (!string.IsNullOrWhiteSpace(txtPrimerApellido.Text))
+                    txtSegundoApellido.Focus();
             }
         }
 
@@ -147,7 +176,9 @@ namespace UIL
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                dtpFechaNacimiento.Focus();
+
+                if (!string.IsNullOrWhiteSpace(txtSegundoApellido.Text))
+                    dtpFechaNacimiento.Focus();
             }
         }
 
@@ -165,7 +196,9 @@ namespace UIL
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                txtTelefono.Focus();
+
+                if (cboGenero.SelectedIndex != -1)
+                    txtTelefono.Focus();
             }
         }
 
@@ -174,7 +207,9 @@ namespace UIL
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                txtDireccion.Focus();
+
+                if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
+                    txtDireccion.Focus();
             }
         }
 
@@ -182,13 +217,14 @@ namespace UIL
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (!string.IsNullOrWhiteSpace(txtNombre.Text))
-                    e.SuppressKeyPress = true;
-                Guardar();
+                e.SuppressKeyPress = true;
+
+                if (!string.IsNullOrWhiteSpace(txtDireccion.Text))
+                    btnRegistrar.Focus();
             }
         }
 
-      
+
     }
     
 }
