@@ -42,6 +42,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CitaDAL.cs" />
     <Compile Include="HospitalDAL.cs" />
     <Compile Include="MedicoDAL.cs" />
     <Compile Include="PacienteDAL.cs" />

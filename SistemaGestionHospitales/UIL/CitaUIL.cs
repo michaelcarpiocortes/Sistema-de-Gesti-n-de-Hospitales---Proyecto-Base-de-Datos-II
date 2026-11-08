@@ -10,11 +10,13 @@ using System.Windows.Forms;
 
 namespace UIL
 {
-    public partial class Form1 : Form
+    public partial class FrmAgregarCita : Form
     {
-        public Form1()
+        public FrmAgregarCita()
         {
             InitializeComponent();
         }
+
+       
     }
 }

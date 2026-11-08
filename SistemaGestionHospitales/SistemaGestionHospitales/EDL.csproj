@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ECita.cs" />
     <Compile Include="EHospital.cs" />
     <Compile Include="EMedico.cs" />
     <Compile Include="EPaciente.cs" />

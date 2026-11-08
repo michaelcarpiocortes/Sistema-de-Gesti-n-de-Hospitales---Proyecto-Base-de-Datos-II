@@ -46,11 +46,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
+    <Compile Include="CitaUIL.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="CitaUIL.Designer.cs">
+      <DependentUpon>CitaUIL.cs</DependentUpon>
     </Compile>
     <Compile Include="MedicoUIL.cs">
       <SubType>Form</SubType>
@@ -66,6 +66,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="CitaUIL.resx">
+      <DependentUpon>CitaUIL.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MedicoUIL.resx">
       <DependentUpon>MedicoUIL.cs</DependentUpon>
     </EmbeddedResource>
