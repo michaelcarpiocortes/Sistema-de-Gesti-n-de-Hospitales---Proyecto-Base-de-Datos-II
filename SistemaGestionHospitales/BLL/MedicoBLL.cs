@@ -37,7 +37,10 @@ namespace BLL
             if (string.IsNullOrWhiteSpace(nuevoMedico.CorreoElectronico))
                 throw new Exception("El correo electronico es obligatorio.");
 
-          
+            if (!ValidarTelefonoCR(nuevoMedico.Telefono))
+                throw new Exception("El teléfono debe tener 8 dígitos. Ejemplo: 8888-8888.");
+
+
 
             medicoDAL.InsertarMedico(nuevoMedico);
         }

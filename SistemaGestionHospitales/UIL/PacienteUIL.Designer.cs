@@ -283,6 +283,7 @@
             this.txtTelefono.Size = new System.Drawing.Size(277, 30);
             this.txtTelefono.TabIndex = 26;
             this.txtTelefono.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtTelefono_KeyDown);
+            this.txtTelefono.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtTelefono_KeyPress);
             // 
             // txtSegundoApellido
             // 

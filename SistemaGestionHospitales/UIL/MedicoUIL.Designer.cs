@@ -179,7 +179,7 @@
             this.btnRegistrar.Location = new System.Drawing.Point(951, 354);
             this.btnRegistrar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnRegistrar.Name = "btnRegistrar";
-            this.btnRegistrar.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnRegistrar.Padding = new System.Windows.Forms.Padding(4);
             this.btnRegistrar.Size = new System.Drawing.Size(151, 44);
             this.btnRegistrar.TabIndex = 76;
             this.btnRegistrar.Text = "Registrar";
@@ -206,6 +206,7 @@
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(244, 30);
             this.txtTelefono.TabIndex = 14;
+            this.txtTelefono.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtTelefono_KeyPress);
             // 
             // txtEspecialidad
             // 
