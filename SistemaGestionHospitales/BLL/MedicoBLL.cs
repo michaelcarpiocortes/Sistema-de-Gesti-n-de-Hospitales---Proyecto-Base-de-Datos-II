@@ -44,9 +44,9 @@ namespace BLL
 
             medicoDAL.InsertarMedico(nuevoMedico);
         }
-        public DataTable ObtenerMedicoCombo()
+        public DataTable ObtenerMedicoComboPorHospital(int idHospital)
         {
-            return medicoDAL.ObtenerMedicoCombo();
+            return medicoDAL.ObtenerMedicoComboPorHospital(idHospital);
         }
         private bool ValidarTelefonoCR(string telefono)
         {

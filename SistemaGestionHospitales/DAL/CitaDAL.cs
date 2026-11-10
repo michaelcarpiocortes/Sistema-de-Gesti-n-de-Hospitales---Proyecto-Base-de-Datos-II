@@ -30,7 +30,7 @@ namespace DAL
                     cmd.Parameters.AddWithValue("@IdPaciente", nuevaCita.IdPaciente);
                     cmd.Parameters.AddWithValue("@IdMedico", nuevaCita.IdMedico);
                     cmd.Parameters.AddWithValue("@IdHospital", nuevaCita.IdHospital);
-                    cmd.Parameters.AddWithValue("@IdHospital", nuevaCita.Diagnostico);
+                    cmd.Parameters.AddWithValue("@Diagnostico", nuevaCita.Diagnostico);
 
                     cmd.ExecuteNonQuery();
                 }

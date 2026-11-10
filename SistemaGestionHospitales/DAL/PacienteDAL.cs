@@ -38,7 +38,7 @@ namespace DAL
                 }
             }
         }
-        public DataTable ObtenerPacientesCombo()// para la cita y para ver el historial
+        public DataTable ObtenerPacientesComboPorHospital(int idHospital)// para la cita
         {
             using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
             {
@@ -48,10 +48,13 @@ namespace DAL
                     "SELECT IdPaciente, " +
                     "CONCAT(Nombre, ' ', Apellido1, ' ', Apellido2) AS NombreCompleto " +
                     "FROM Paciente " +
+                    "WHERE IdHospital = @IdHospital " +
                     "ORDER BY Nombre, Apellido1, Apellido2";
 
                 using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
                 {
+                    cmd.Parameters.AddWithValue("@IdHospital", idHospital);
+
                     using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                     {
                         DataTable dt = new DataTable();

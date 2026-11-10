@@ -11,7 +11,7 @@ namespace BLL
     public class CitaBLL
 
     {
-        private CitaDAL citaDAL = new CitaDAL();
+         private CitaDAL citaDAL = new CitaDAL();
         public void InsertarCita(ECita nuevaCita)
         {
            citaDAL.InsertarCita(nuevaCita);

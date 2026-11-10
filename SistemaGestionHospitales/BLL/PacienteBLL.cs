@@ -47,9 +47,9 @@ namespace BLL
             return pacienteDAL.ObtenerGeneros();
         }
 
-        public DataTable ObtenerPacientesCombo()
+        public DataTable ObtenerPacientesComboPorHospital(int idHospital)
         {
-            return pacienteDAL.ObtenerPacientesCombo();
+            return pacienteDAL.ObtenerPacientesComboPorHospital(idHospital);
         }
         private bool ValidarTelefonoCR(string telefono)
         {

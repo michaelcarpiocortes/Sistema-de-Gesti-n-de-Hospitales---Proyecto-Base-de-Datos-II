@@ -36,7 +36,7 @@ namespace DAL
                 }
             }
         }
-        public DataTable ObtenerMedicoCombo()// para la cita y para ver el historial
+        public DataTable ObtenerMedicoComboPorHospital(int idHospital)// combobox para ver el nombre apellidos y especialidad 
         {
             using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
             {
@@ -44,12 +44,15 @@ namespace DAL
 
                 const string sqlQuery =
                     "SELECT IdMedico, " +
-                    "CONCAT(Nombre, ' ', Apellido1, ' ', Apellido2) AS NombreCompleto " +
+                    "CONCAT(Nombre, ' ', Apellido1, ' ', Apellido2, ' - ', Especialidad) AS NombreCompleto " +
                     "FROM Medico " +
+                    "WHERE IdHospital = @IdHospital " +
                     "ORDER BY Nombre, Apellido1, Apellido2";
 
                 using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
                 {
+                    cmd.Parameters.AddWithValue("@IdHospital", idHospital);
+
                     using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                     {
                         DataTable dt = new DataTable();

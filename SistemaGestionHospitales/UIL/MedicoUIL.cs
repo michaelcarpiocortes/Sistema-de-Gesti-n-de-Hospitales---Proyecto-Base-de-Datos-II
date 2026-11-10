@@ -95,7 +95,7 @@ namespace UIL
             txtCorreoElectronico.Text = "";
             txtEspecialidad.Text = "";
             
-        ;
+        
 
         }
 
