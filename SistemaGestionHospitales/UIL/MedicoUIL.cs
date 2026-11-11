@@ -29,7 +29,7 @@ namespace UIL
             cboHospitales.DisplayMember = "Nombre";
             cboHospitales.ValueMember = "IdHospital";
             cboHospitales.SelectedIndex = -1;
-            cboHospitales.Text = "Selecciones un Hospital";
+            cboHospitales.Text = "Seleccione un Hospital";
         }
         public void Guardar()
         {
@@ -182,7 +182,9 @@ namespace UIL
 
         private void txtTelefono_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
+            if (!char.IsDigit(e.KeyChar) &&
+             !char.IsControl(e.KeyChar) &&
+             e.KeyChar != '-')
             {
                 e.Handled = true;
             }

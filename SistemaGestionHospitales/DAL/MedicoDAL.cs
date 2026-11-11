@@ -44,7 +44,7 @@ namespace DAL
 
                 const string sqlQuery =
                     "SELECT IdMedico, " +
-                    "CONCAT(Nombre, ' ', Apellido1, ' ', Apellido2, ' - ', Especialidad) AS NombreCompleto " +
+                    "CONCAT(Nombre, ' ', Apellido1, ' - ', Especialidad) AS NombreCompleto " +
                     "FROM Medico " +
                     "WHERE IdHospital = @IdHospital " +
                     "ORDER BY Nombre, Apellido1, Apellido2";

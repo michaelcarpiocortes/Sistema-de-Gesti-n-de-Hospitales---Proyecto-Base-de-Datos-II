@@ -31,7 +31,7 @@ namespace UIL
             cboHospitales.DisplayMember = "Nombre";
             cboHospitales.ValueMember = "IdHospital";
             cboHospitales.SelectedIndex = -1;
-            cboHospitales.Text = "Selecciones un Hospital";
+            cboHospitales.Text = "Seleccione un Hospital";
 
 
         }
@@ -52,6 +52,8 @@ namespace UIL
             cboMedico.ValueMember = "IdMedico";
             cboMedico.SelectedIndex = -1;
             cboMedico.Text = "Medico";
+
+        
 
             //Cargar combo pacientes mediante el hospital
             
@@ -99,7 +101,14 @@ namespace UIL
                                     MessageBoxIcon.Warning);
                     return;
                 }
-
+                if (cboHora.SelectedValue == null || cboHora.SelectedValue is DataRowView)
+                {
+                    MessageBox.Show("Selecciona una Hora del listado primero.",
+                                    "Aviso",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                    return;
+                }
 
 
                 if (eCita == null)
@@ -108,8 +117,9 @@ namespace UIL
                 eCita.IdMedico = Convert.ToInt32(cboMedico.SelectedValue);
                 eCita.IdPaciente = Convert.ToInt32(cboPaciente.SelectedValue);
                 eCita.FechaCita = dtpFecha.Value;
-                eCita.HoraCita = dtpHora.Value.TimeOfDay;
+                eCita.HoraCita = TimeSpan.Parse(cboHora.SelectedValue.ToString());
                 eCita.Diagnostico = txtDiagnostico.Text.Trim();
+                
                 DialogResult respuesta = MessageBox.Show(
                "¿Está seguro de que desea registrar esta cita?",
                 "Confirmar registro",
@@ -142,11 +152,44 @@ namespace UIL
             cboMedico.SelectedIndex = -1;
             cboPaciente.SelectedIndex = -1;
             dtpFecha.Value = DateTime.Today;
-            dtpHora.Value = DateTime.Today;
+            cboHora.SelectedIndex = -1;
             txtDiagnostico.Text = "";
 
 
         }
+
+        private void CargarHorasDisponibles()
+        {
+            if (cboMedico.SelectedValue == null ||
+                cboMedico.SelectedValue is DataRowView)
+            {
+                cboHora.DataSource = null;
+                return;
+            }
+
+            int idMedico = Convert.ToInt32(cboMedico.SelectedValue);
+            DateTime fecha = dtpFecha.Value.Date;
+
+            DataTable dt = citaBLL.ObtenerHorasDisponibles(idMedico, fecha);
+           
+
+            MessageBox.Show(
+                $"Fecha seleccionada: {fecha:dd/MM/yyyy}\n" +
+                $"Médico: {idMedico}\n" +
+                $"Horas recibidas: {dt.Rows.Count}");
+            cboHora.DataSource = null;
+
+            cboHora.DisplayMember = "Hora";
+            cboHora.ValueMember = "Hora";
+          
+            cboHora.DataSource = dt;
+
+            cboHora.SelectedIndex = -1;
+            cboHora.Text = "Hora";
+        }
+
+
+
         private void cboHospital_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -175,17 +218,17 @@ namespace UIL
         {
             if (e.KeyCode == Keys.Enter)
             {
-                dtpHora.Focus();
+                cboHora.Focus();
             }
         }
-
-        private void dtpHoraCita_KeyDown(object sender, KeyEventArgs e)
+        private void cboHora_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
                 txtDiagnostico.Focus();
             }
         }
+       
         private void dtpFecha_ValueChanged(object sender, EventArgs e)
         {
             if (dtpFecha.Value.Date < DateTime.Today)
@@ -199,28 +242,35 @@ namespace UIL
 
                 dtpFecha.Value = DateTime.Today;
             }
-        }
-        private void dtpHoraCita_ValueChanged(object sender, EventArgs e)
-        {
-            TimeSpan horaSeleccionada = dtpHora.Value.TimeOfDay;
-
-            if (horaSeleccionada < new TimeSpan(7, 0, 0) ||
-                horaSeleccionada > new TimeSpan(17, 0, 0))
+            if (cboMedico.SelectedValue == null ||
+                cboMedico.SelectedValue is DataRowView)
             {
-                MessageBox.Show(
-                    "Las citas solo pueden programarse entre las 7:00 AM y las 5:00 PM.",
-                    "Hora inválida",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
-                dtpHora.Value = DateTime.Today.AddHours(7);
+                return;
             }
+
+            CargarHorasDisponibles();
         }
+     
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Guardar();
+        }
+
+        private void cboMedico_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cboMedico.SelectedValue == null ||
+        cboMedico.SelectedValue is DataRowView)
+            {
+                return;
+            }
+
+            CargarHorasDisponibles();
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            limpiar();
         }
     }
 

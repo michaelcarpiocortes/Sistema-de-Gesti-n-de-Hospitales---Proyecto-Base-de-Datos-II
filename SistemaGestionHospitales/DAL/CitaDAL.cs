@@ -37,5 +37,65 @@ namespace DAL
             }
         }
 
+        public DataTable ObtenerHorasDisponibles(int idMedico, DateTime fecha)
+        {
+            using (SqlConnection cnx = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            {
+                cnx.Open();
+
+                const string sqlQuery = @"
+            DECLARE @DiaSemana TINYINT =
+                ((DATEDIFF(DAY, '19000101', @Fecha) % 7) + 1);
+
+            WITH Horas AS
+            (
+                SELECT CAST('08:00' AS TIME) AS Hora
+
+                UNION ALL
+
+                SELECT DATEADD(HOUR, 1, Hora)
+                FROM Horas
+                WHERE Hora < '16:00'
+            )
+            SELECT H.Hora
+            FROM Horas H
+            WHERE EXISTS
+            (
+                SELECT 1
+                FROM HorarioMedico HM
+                WHERE HM.IdMedico = @IdMedico
+                  AND HM.DiaSemana = @DiaSemana
+                  AND H.Hora >= HM.HoraInicio
+                  AND H.Hora < HM.HoraFin
+            )
+            AND NOT EXISTS
+            (
+                SELECT 1
+                FROM Cita C
+                WHERE C.IdMedico = @IdMedico
+                  AND C.Fecha = @Fecha
+                  AND C.Hora = H.Hora
+            )
+            ORDER BY H.Hora
+            OPTION (MAXRECURSION 24);";
+
+                using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
+                {
+                    cmd.Parameters.AddWithValue("@IdMedico", idMedico);
+                    cmd.Parameters.AddWithValue("@Fecha", fecha.Date);
+
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+
+                        return dt;
+                    }
+                }
+            }
+        }
+
+
     }
 }

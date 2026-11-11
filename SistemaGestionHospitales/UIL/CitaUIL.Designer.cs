@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmAgregarCita));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtDiagnostico = new System.Windows.Forms.TextBox();
-            this.dtpHora = new System.Windows.Forms.DateTimePicker();
             this.dtpFecha = new System.Windows.Forms.DateTimePicker();
             this.cboPaciente = new System.Windows.Forms.ComboBox();
             this.cboMedico = new System.Windows.Forms.ComboBox();
@@ -52,6 +51,7 @@
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.cboHora = new System.Windows.Forms.ComboBox();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -60,8 +60,8 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
+            this.groupBox1.Controls.Add(this.cboHora);
             this.groupBox1.Controls.Add(this.txtDiagnostico);
-            this.groupBox1.Controls.Add(this.dtpHora);
             this.groupBox1.Controls.Add(this.dtpFecha);
             this.groupBox1.Controls.Add(this.cboPaciente);
             this.groupBox1.Controls.Add(this.cboMedico);
@@ -99,44 +99,35 @@
             this.txtDiagnostico.Size = new System.Drawing.Size(416, 81);
             this.txtDiagnostico.TabIndex = 82;
             // 
-            // dtpHora
-            // 
-            this.dtpHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.dtpHora.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dtpHora.Location = new System.Drawing.Point(251, 331);
-            this.dtpHora.Name = "dtpHora";
-            this.dtpHora.ShowUpDown = true;
-            this.dtpHora.Size = new System.Drawing.Size(182, 30);
-            this.dtpHora.TabIndex = 81;
-            // 
             // dtpFecha
             // 
             this.dtpFecha.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.dtpFecha.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFecha.Location = new System.Drawing.Point(251, 272);
+            this.dtpFecha.Location = new System.Drawing.Point(212, 272);
             this.dtpFecha.Name = "dtpFecha";
-            this.dtpFecha.Size = new System.Drawing.Size(182, 30);
+            this.dtpFecha.Size = new System.Drawing.Size(212, 30);
             this.dtpFecha.TabIndex = 80;
             // 
             // cboPaciente
             // 
             this.cboPaciente.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboPaciente.FormattingEnabled = true;
-            this.cboPaciente.Location = new System.Drawing.Point(251, 211);
+            this.cboPaciente.Location = new System.Drawing.Point(212, 211);
             this.cboPaciente.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboPaciente.Name = "cboPaciente";
-            this.cboPaciente.Size = new System.Drawing.Size(326, 33);
+            this.cboPaciente.Size = new System.Drawing.Size(356, 33);
             this.cboPaciente.TabIndex = 79;
             // 
             // cboMedico
             // 
             this.cboMedico.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboMedico.FormattingEnabled = true;
-            this.cboMedico.Location = new System.Drawing.Point(251, 151);
+            this.cboMedico.Location = new System.Drawing.Point(212, 151);
             this.cboMedico.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboMedico.Name = "cboMedico";
-            this.cboMedico.Size = new System.Drawing.Size(326, 33);
+            this.cboMedico.Size = new System.Drawing.Size(356, 33);
             this.cboMedico.TabIndex = 78;
+            this.cboMedico.SelectedIndexChanged += new System.EventHandler(this.cboMedico_SelectedIndexChanged);
             // 
             // btnLimpiar
             // 
@@ -154,6 +145,7 @@
             this.btnLimpiar.TabIndex = 77;
             this.btnLimpiar.Text = "Limpiar";
             this.btnLimpiar.UseVisualStyleBackColor = false;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // btnRegistrar
             // 
@@ -182,10 +174,10 @@
             // 
             this.cboHospitales.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboHospitales.FormattingEnabled = true;
-            this.cboHospitales.Location = new System.Drawing.Point(251, 87);
+            this.cboHospitales.Location = new System.Drawing.Point(212, 87);
             this.cboHospitales.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboHospitales.Name = "cboHospitales";
-            this.cboHospitales.Size = new System.Drawing.Size(326, 33);
+            this.cboHospitales.Size = new System.Drawing.Size(356, 33);
             this.cboHospitales.TabIndex = 9;
             this.cboHospitales.SelectedIndexChanged += new System.EventHandler(this.cboHospitales_SelectedIndexChanged);
             // 
@@ -337,6 +329,16 @@
             this.panel2.Size = new System.Drawing.Size(2, 92);
             this.panel2.TabIndex = 0;
             // 
+            // cboHora
+            // 
+            this.cboHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.cboHora.FormattingEnabled = true;
+            this.cboHora.Location = new System.Drawing.Point(212, 322);
+            this.cboHora.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboHora.Name = "cboHora";
+            this.cboHora.Size = new System.Drawing.Size(212, 33);
+            this.cboHora.TabIndex = 83;
+            // 
             // FrmAgregarCita
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -380,8 +382,8 @@
         private System.Windows.Forms.ComboBox cboPaciente;
         private System.Windows.Forms.ComboBox cboMedico;
         private System.Windows.Forms.DateTimePicker dtpFecha;
-        private System.Windows.Forms.DateTimePicker dtpHora;
         private System.Windows.Forms.TextBox txtDiagnostico;
+        private System.Windows.Forms.ComboBox cboHora;
     }
 }
 

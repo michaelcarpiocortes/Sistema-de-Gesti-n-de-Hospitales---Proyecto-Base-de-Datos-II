@@ -1,10 +1,11 @@
-﻿using EDL;
+﻿using DAL;
+using EDL;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DAL;
 
 namespace BLL
 {
@@ -16,5 +17,13 @@ namespace BLL
         {
            citaDAL.InsertarCita(nuevaCita);
         }
+
+        public DataTable ObtenerHorasDisponibles(
+            int idMedico, DateTime fecha)
+        {
+            return citaDAL.ObtenerHorasDisponibles(
+                idMedico, fecha);
+        }
+
     }
 }
