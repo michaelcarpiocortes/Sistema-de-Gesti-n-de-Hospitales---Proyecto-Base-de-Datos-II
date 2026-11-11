@@ -103,7 +103,19 @@ namespace UIL
         {
             limpiar();
         }
-        private void cboHospitales_KeyDown(object sender, KeyEventArgs e)
+        
+
+        private void txtTelefono_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) &&
+             !char.IsControl(e.KeyChar) &&
+             e.KeyChar != '-')
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void cboHospitales_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -114,7 +126,7 @@ namespace UIL
             }
         }
 
-        private void txtNombre_KeyDown(object sender, KeyEventArgs e)
+        private void txtNombre_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -123,9 +135,11 @@ namespace UIL
                 if (!string.IsNullOrWhiteSpace(txtNombre.Text))
                     txtPrimerApellido.Focus();
             }
+
+
         }
 
-        private void txtPrimerApellido_KeyDown(object sender, KeyEventArgs e)
+        private void txtPrimerApellido_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -134,9 +148,10 @@ namespace UIL
                 if (!string.IsNullOrWhiteSpace(txtPrimerApellido.Text))
                     txtSegundoApellido.Focus();
             }
+
         }
 
-        private void txtSegundoApellido_KeyDown(object sender, KeyEventArgs e)
+        private void txtSegundoApellido_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -145,9 +160,10 @@ namespace UIL
                 if (!string.IsNullOrWhiteSpace(txtSegundoApellido.Text))
                     txtEspecialidad.Focus();
             }
+
         }
 
-        private void txtEspecialidad_KeyDown(object sender, KeyEventArgs e)
+        private void txtEspecialidad_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -158,8 +174,9 @@ namespace UIL
             }
         }
 
-        private void txtTelefono_KeyDown(object sender, KeyEventArgs e)
+        private void txtTelefono_KeyDown_1(object sender, KeyEventArgs e)
         {
+
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
@@ -169,7 +186,7 @@ namespace UIL
             }
         }
 
-        private void txtCorreoElectronico_KeyDown(object sender, KeyEventArgs e)
+        private void txtCorreoElectronico_KeyDown_1(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
@@ -177,16 +194,6 @@ namespace UIL
 
                 if (!string.IsNullOrWhiteSpace(txtCorreoElectronico.Text))
                     btnRegistrar.Focus();
-            }
-        }
-
-        private void txtTelefono_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsDigit(e.KeyChar) &&
-             !char.IsControl(e.KeyChar) &&
-             e.KeyChar != '-')
-            {
-                e.Handled = true;
             }
         }
     }

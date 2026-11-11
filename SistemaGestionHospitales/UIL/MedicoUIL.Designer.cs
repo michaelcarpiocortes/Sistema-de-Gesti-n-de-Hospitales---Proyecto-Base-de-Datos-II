@@ -197,6 +197,7 @@
             this.txtCorreoElectronico.ScrollBars = System.Windows.Forms.ScrollBars.Horizontal;
             this.txtCorreoElectronico.Size = new System.Drawing.Size(244, 35);
             this.txtCorreoElectronico.TabIndex = 15;
+            this.txtCorreoElectronico.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtCorreoElectronico_KeyDown_1);
             // 
             // txtTelefono
             // 
@@ -206,6 +207,7 @@
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(244, 30);
             this.txtTelefono.TabIndex = 14;
+            this.txtTelefono.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtTelefono_KeyDown_1);
             this.txtTelefono.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtTelefono_KeyPress);
             // 
             // txtEspecialidad
@@ -216,6 +218,7 @@
             this.txtEspecialidad.Name = "txtEspecialidad";
             this.txtEspecialidad.Size = new System.Drawing.Size(326, 30);
             this.txtEspecialidad.TabIndex = 13;
+            this.txtEspecialidad.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtEspecialidad_KeyDown_1);
             // 
             // txtSegundoApellido
             // 
@@ -225,6 +228,7 @@
             this.txtSegundoApellido.Name = "txtSegundoApellido";
             this.txtSegundoApellido.Size = new System.Drawing.Size(326, 30);
             this.txtSegundoApellido.TabIndex = 12;
+            this.txtSegundoApellido.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSegundoApellido_KeyDown_1);
             // 
             // txtPrimerApellido
             // 
@@ -234,6 +238,7 @@
             this.txtPrimerApellido.Name = "txtPrimerApellido";
             this.txtPrimerApellido.Size = new System.Drawing.Size(326, 30);
             this.txtPrimerApellido.TabIndex = 11;
+            this.txtPrimerApellido.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPrimerApellido_KeyDown_1);
             // 
             // txtNombre
             // 
@@ -243,6 +248,7 @@
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(326, 30);
             this.txtNombre.TabIndex = 10;
+            this.txtNombre.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtNombre_KeyDown_1);
             // 
             // cboHospitales
             // 
@@ -253,6 +259,7 @@
             this.cboHospitales.Name = "cboHospitales";
             this.cboHospitales.Size = new System.Drawing.Size(326, 33);
             this.cboHospitales.TabIndex = 9;
+            this.cboHospitales.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboHospitales_KeyDown_1);
             // 
             // label9
             // 

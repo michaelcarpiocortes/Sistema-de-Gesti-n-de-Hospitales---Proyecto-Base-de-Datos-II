@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmAgregarCita));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.cboHora = new System.Windows.Forms.ComboBox();
             this.txtDiagnostico = new System.Windows.Forms.TextBox();
             this.dtpFecha = new System.Windows.Forms.DateTimePicker();
             this.cboPaciente = new System.Windows.Forms.ComboBox();
@@ -51,7 +52,6 @@
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.cboHora = new System.Windows.Forms.ComboBox();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -88,6 +88,17 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Informacion Cita";
             // 
+            // cboHora
+            // 
+            this.cboHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.cboHora.FormattingEnabled = true;
+            this.cboHora.Location = new System.Drawing.Point(212, 322);
+            this.cboHora.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboHora.Name = "cboHora";
+            this.cboHora.Size = new System.Drawing.Size(212, 33);
+            this.cboHora.TabIndex = 83;
+            this.cboHora.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboHora_KeyDown_1);
+            // 
             // txtDiagnostico
             // 
             this.txtDiagnostico.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -107,6 +118,7 @@
             this.dtpFecha.Name = "dtpFecha";
             this.dtpFecha.Size = new System.Drawing.Size(212, 30);
             this.dtpFecha.TabIndex = 80;
+            this.dtpFecha.KeyDown += new System.Windows.Forms.KeyEventHandler(this.dtpFecha_KeyDown);
             // 
             // cboPaciente
             // 
@@ -117,6 +129,7 @@
             this.cboPaciente.Name = "cboPaciente";
             this.cboPaciente.Size = new System.Drawing.Size(356, 33);
             this.cboPaciente.TabIndex = 79;
+            this.cboPaciente.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboPaciente_KeyDown_1);
             // 
             // cboMedico
             // 
@@ -128,6 +141,7 @@
             this.cboMedico.Size = new System.Drawing.Size(356, 33);
             this.cboMedico.TabIndex = 78;
             this.cboMedico.SelectedIndexChanged += new System.EventHandler(this.cboMedico_SelectedIndexChanged);
+            this.cboMedico.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboMedico_KeyDown_1);
             // 
             // btnLimpiar
             // 
@@ -180,6 +194,7 @@
             this.cboHospitales.Size = new System.Drawing.Size(356, 33);
             this.cboHospitales.TabIndex = 9;
             this.cboHospitales.SelectedIndexChanged += new System.EventHandler(this.cboHospitales_SelectedIndexChanged);
+            this.cboHospitales.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboHospitales_KeyDown);
             // 
             // label9
             // 
@@ -328,16 +343,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(2, 92);
             this.panel2.TabIndex = 0;
-            // 
-            // cboHora
-            // 
-            this.cboHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.cboHora.FormattingEnabled = true;
-            this.cboHora.Location = new System.Drawing.Point(212, 322);
-            this.cboHora.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.cboHora.Name = "cboHora";
-            this.cboHora.Size = new System.Drawing.Size(212, 33);
-            this.cboHora.TabIndex = 83;
             // 
             // FrmAgregarCita
             // 

@@ -173,10 +173,7 @@ namespace UIL
             DataTable dt = citaBLL.ObtenerHorasDisponibles(idMedico, fecha);
            
 
-            MessageBox.Show(
-                $"Fecha seleccionada: {fecha:dd/MM/yyyy}\n" +
-                $"Médico: {idMedico}\n" +
-                $"Horas recibidas: {dt.Rows.Count}");
+            
             cboHora.DataSource = null;
 
             cboHora.DisplayMember = "Hora";
@@ -187,48 +184,6 @@ namespace UIL
             cboHora.SelectedIndex = -1;
             cboHora.Text = "Hora";
         }
-
-
-
-        private void cboHospital_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                cboMedico.Focus();
-            }
-        }
-
-        private void cboMedico_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                cboPaciente.Focus();
-            }
-        }
-
-        private void cboPaciente_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                dtpFecha.Focus();
-            }
-        }
-
-        private void dtpFechaCita_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                cboHora.Focus();
-            }
-        }
-        private void cboHora_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                txtDiagnostico.Focus();
-            }
-        }
-       
         private void dtpFecha_ValueChanged(object sender, EventArgs e)
         {
             if (dtpFecha.Value.Date < DateTime.Today)
@@ -271,6 +226,49 @@ namespace UIL
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             limpiar();
+        }
+
+        private void cboHospitales_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                cboMedico.Focus();
+            }
+
+        }
+
+        private void cboMedico_KeyDown_1(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                cboPaciente.Focus();
+            }
+        }
+
+        private void cboPaciente_KeyDown_1(object sender, KeyEventArgs e)
+        {
+
+            if (e.KeyCode == Keys.Enter)
+            {
+                dtpFecha.Focus();
+            }
+
+        }
+
+        private void dtpFecha_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                cboHora.Focus();
+            }
+        }
+
+        private void cboHora_KeyDown_1(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                txtDiagnostico.Focus();
+            }
         }
     }
 

@@ -14,28 +14,59 @@ namespace DAL
     {
         public void InsertarMedico(EMedico nuevoMedico)
         {
-            using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            using (SqlConnection cnx = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
             {
                 cnx.Open();
 
-                const string sqlQuery =
-                    "INSERT INTO Medico (Nombre, Apellido1, Apellido2, Especialidad, Telefono, CorreoElectronico, IdHospital) " +
-                    "VALUES (@Nombre, @Apellido1, @Apellido2, @Especialidad, @Telefono, @CorreoElectronico, @IdHospital)";
-
-                using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
+                using (SqlTransaction transaccion = cnx.BeginTransaction())
                 {
-                    cmd.Parameters.AddWithValue("@Nombre", nuevoMedico.Nombre);
-                    cmd.Parameters.AddWithValue("@Apellido1", nuevoMedico.Apellido1);
-                    cmd.Parameters.AddWithValue("@Apellido2", nuevoMedico.Apellido2);
-                    cmd.Parameters.AddWithValue("@Especialidad", nuevoMedico.Especialidad);
-                    cmd.Parameters.AddWithValue("@Telefono", nuevoMedico.Telefono);
-                    cmd.Parameters.AddWithValue("@CorreoElectronico", nuevoMedico.CorreoElectronico);
-                    cmd.Parameters.AddWithValue("@IdHospital", nuevoMedico.IdHospital);
+                    try
+                    {
+                        const string sqlQuery = @"
+                    INSERT INTO Medico
+                    (Nombre, Apellido1, Apellido2, Especialidad,
+                     Telefono, CorreoElectronico, IdHospital)
+                    VALUES
+                    (@Nombre, @Apellido1, @Apellido2, @Especialidad,
+                     @Telefono, @CorreoElectronico, @IdHospital);
 
-                    cmd.ExecuteNonQuery();
+                    DECLARE @IdMedico INT = SCOPE_IDENTITY();
+
+                    INSERT INTO HorarioMedico
+                    (IdMedico, DiaSemana, HoraInicio, HoraFin)
+                    VALUES
+                    (@IdMedico, 1, '08:00', '17:00'),
+                    (@IdMedico, 2, '08:00', '17:00'),
+                    (@IdMedico, 3, '08:00', '17:00'),
+                    (@IdMedico, 4, '08:00', '17:00'),
+                    (@IdMedico, 5, '08:00', '17:00');";
+
+                        using (SqlCommand cmd = new SqlCommand(
+                            sqlQuery, cnx, transaccion))
+                        {
+                            cmd.Parameters.AddWithValue("@Nombre", nuevoMedico.Nombre);
+                            cmd.Parameters.AddWithValue("@Apellido1", nuevoMedico.Apellido1);
+                            cmd.Parameters.AddWithValue("@Apellido2", nuevoMedico.Apellido2);
+                            cmd.Parameters.AddWithValue("@Especialidad", nuevoMedico.Especialidad);
+                            cmd.Parameters.AddWithValue("@Telefono", nuevoMedico.Telefono);
+                            cmd.Parameters.AddWithValue("@CorreoElectronico", nuevoMedico.CorreoElectronico);
+                            cmd.Parameters.AddWithValue("@IdHospital", nuevoMedico.IdHospital);
+
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        transaccion.Commit();
+                    }
+                    catch
+                    {
+                        transaccion.Rollback();
+                        throw;
+                    }
                 }
             }
         }
+
         public DataTable ObtenerMedicoComboPorHospital(int idHospital)// combobox para ver el nombre apellidos y especialidad 
         {
             using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
