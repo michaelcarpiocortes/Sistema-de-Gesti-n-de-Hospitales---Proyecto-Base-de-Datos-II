@@ -160,29 +160,34 @@ namespace UIL
 
         private void CargarHorasDisponibles()
         {
-            if (cboMedico.SelectedValue == null ||
-                cboMedico.SelectedValue is DataRowView)
+            /* if (cboMedico.SelectedValue == null ||
+                 cboMedico.SelectedValue is DataRowView)
+             {
+                 cboHora.DataSource = null;
+                 return;
+             }*/
+
+            DateTime fecha = dtpFecha.Value.Date;
+
+            cboHora.DataSource = null;
+            cboHora.Items.Clear();
+
+            if (fecha.DayOfWeek == DayOfWeek.Saturday ||
+                fecha.DayOfWeek == DayOfWeek.Sunday)
             {
-                cboHora.DataSource = null;
+                cboHora.Text = "Doctor no disponible";
                 return;
             }
 
             int idMedico = Convert.ToInt32(cboMedico.SelectedValue);
-            DateTime fecha = dtpFecha.Value.Date;
 
             DataTable dt = citaBLL.ObtenerHorasDisponibles(idMedico, fecha);
-           
 
-            
-            cboHora.DataSource = null;
-
+            cboHora.DataSource = dt;
             cboHora.DisplayMember = "Hora";
             cboHora.ValueMember = "Hora";
-          
-            cboHora.DataSource = dt;
-
             cboHora.SelectedIndex = -1;
-            cboHora.Text = "Hora";
+            cboHora.Text = "Seleccione una hora";
         }
         private void dtpFecha_ValueChanged(object sender, EventArgs e)
         {

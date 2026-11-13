@@ -45,6 +45,7 @@
     <Compile Include="EHospital.cs" />
     <Compile Include="EMedico.cs" />
     <Compile Include="EPaciente.cs" />
+    <Compile Include="ETratamiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

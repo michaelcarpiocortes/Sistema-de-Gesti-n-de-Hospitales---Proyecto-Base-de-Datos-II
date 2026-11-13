@@ -92,10 +92,10 @@
             // 
             this.cboHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboHora.FormattingEnabled = true;
-            this.cboHora.Location = new System.Drawing.Point(212, 322);
+            this.cboHora.Location = new System.Drawing.Point(203, 289);
             this.cboHora.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboHora.Name = "cboHora";
-            this.cboHora.Size = new System.Drawing.Size(212, 33);
+            this.cboHora.Size = new System.Drawing.Size(294, 33);
             this.cboHora.TabIndex = 83;
             this.cboHora.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboHora_KeyDown_1);
             // 
@@ -114,7 +114,7 @@
             // 
             this.dtpFecha.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.dtpFecha.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFecha.Location = new System.Drawing.Point(212, 272);
+            this.dtpFecha.Location = new System.Drawing.Point(203, 184);
             this.dtpFecha.Name = "dtpFecha";
             this.dtpFecha.Size = new System.Drawing.Size(212, 30);
             this.dtpFecha.TabIndex = 80;
@@ -124,10 +124,10 @@
             // 
             this.cboPaciente.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboPaciente.FormattingEnabled = true;
-            this.cboPaciente.Location = new System.Drawing.Point(212, 211);
+            this.cboPaciente.Location = new System.Drawing.Point(203, 130);
             this.cboPaciente.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboPaciente.Name = "cboPaciente";
-            this.cboPaciente.Size = new System.Drawing.Size(356, 33);
+            this.cboPaciente.Size = new System.Drawing.Size(294, 33);
             this.cboPaciente.TabIndex = 79;
             this.cboPaciente.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboPaciente_KeyDown_1);
             // 
@@ -135,10 +135,10 @@
             // 
             this.cboMedico.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboMedico.FormattingEnabled = true;
-            this.cboMedico.Location = new System.Drawing.Point(212, 151);
+            this.cboMedico.Location = new System.Drawing.Point(203, 235);
             this.cboMedico.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboMedico.Name = "cboMedico";
-            this.cboMedico.Size = new System.Drawing.Size(356, 33);
+            this.cboMedico.Size = new System.Drawing.Size(294, 33);
             this.cboMedico.TabIndex = 78;
             this.cboMedico.SelectedIndexChanged += new System.EventHandler(this.cboMedico_SelectedIndexChanged);
             this.cboMedico.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboMedico_KeyDown_1);
@@ -188,10 +188,10 @@
             // 
             this.cboHospitales.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.cboHospitales.FormattingEnabled = true;
-            this.cboHospitales.Location = new System.Drawing.Point(212, 87);
+            this.cboHospitales.Location = new System.Drawing.Point(203, 76);
             this.cboHospitales.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboHospitales.Name = "cboHospitales";
-            this.cboHospitales.Size = new System.Drawing.Size(356, 33);
+            this.cboHospitales.Size = new System.Drawing.Size(294, 33);
             this.cboHospitales.TabIndex = 9;
             this.cboHospitales.SelectedIndexChanged += new System.EventHandler(this.cboHospitales_SelectedIndexChanged);
             this.cboHospitales.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cboHospitales_KeyDown);
@@ -200,7 +200,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.label9.Location = new System.Drawing.Point(8, 91);
+            this.label9.Location = new System.Drawing.Point(6, 85);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(91, 24);
             this.label9.TabIndex = 8;
@@ -229,7 +229,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.label6.Location = new System.Drawing.Point(8, 331);
+            this.label6.Location = new System.Drawing.Point(6, 297);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(61, 24);
             this.label6.TabIndex = 5;
@@ -239,7 +239,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.label5.Location = new System.Drawing.Point(8, 271);
+            this.label5.Location = new System.Drawing.Point(6, 191);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(75, 24);
             this.label5.TabIndex = 4;
@@ -249,7 +249,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(8, 211);
+            this.label4.Location = new System.Drawing.Point(6, 140);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(97, 24);
             this.label4.TabIndex = 3;
@@ -259,7 +259,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(8, 151);
+            this.label3.Location = new System.Drawing.Point(6, 244);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(85, 24);
             this.label3.TabIndex = 2;
