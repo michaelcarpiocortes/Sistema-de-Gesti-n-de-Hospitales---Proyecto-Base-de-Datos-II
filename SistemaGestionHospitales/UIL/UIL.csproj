@@ -72,6 +72,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegistrarPagos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RegistrarPagos.Designer.cs">
+      <DependentUpon>RegistrarPagos.cs</DependentUpon>
+    </Compile>
     <Compile Include="TratamientoUIL.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -99,6 +105,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="RegistrarPagos.resx">
+      <DependentUpon>RegistrarPagos.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="TratamientoUIL.resx">
       <DependentUpon>TratamientoUIL.cs</DependentUpon>
     </EmbeddedResource>

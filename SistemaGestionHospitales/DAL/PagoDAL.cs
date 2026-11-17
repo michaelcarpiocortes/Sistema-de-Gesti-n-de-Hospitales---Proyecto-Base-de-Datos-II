@@ -32,5 +32,23 @@ namespace DAL
                 }
             }
         }
+        public void RegistrarPago(EPagos nuevoPago)
+        {
+            using (SqlConnection cnx = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            {
+                using (SqlCommand cmd = new SqlCommand("sp_RegistrarPago", cnx))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@IdTratamiento", nuevoPago.IdTratamiento);
+                    cmd.Parameters.AddWithValue("@Monto", nuevoPago.Monto);
+                    cmd.Parameters.AddWithValue("@IdMetodoPago", nuevoPago.IdMetodoPago);
+
+                    cnx.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
     }
 }

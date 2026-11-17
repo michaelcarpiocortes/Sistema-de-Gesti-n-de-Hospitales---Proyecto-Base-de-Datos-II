@@ -75,8 +75,23 @@ namespace UIL
 
             int PacienteID = Convert.ToInt32(cboPaciente.SelectedValue);
 
-            dgvHistorialPagosPendientes.DataSource =
-                pagosBLL.HistorialPagosPendientesPaciente(PacienteID);
+            // CONSULTAR PAGOS PENDIENTES
+            DataTable dt = pagosBLL.HistorialPagosPendientesPaciente(PacienteID);
+
+            // VALIDAR SI HAY RESULTADOS
+            if (dt.Rows.Count == 0)
+            {
+                dgvHistorialPagosPendientes.DataSource = null;
+
+                MessageBox.Show("El paciente no tiene tratamientos pendientes registrados.",
+                                "Información",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                return;
+            }
+
+            
+            dgvHistorialPagosPendientes.DataSource = dt;
 
             // Nombres de columnas
             dgvHistorialPagosPendientes.Columns["Paciente"].HeaderText = "Nombre del paciente";

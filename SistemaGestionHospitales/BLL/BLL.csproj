@@ -44,6 +44,7 @@
     <Compile Include="CitaBLL.cs" />
     <Compile Include="HospitalBLL.cs" />
     <Compile Include="MedicoBLL.cs" />
+    <Compile Include="MetodoPagoBLL.cs" />
     <Compile Include="PacienteBLL.cs" />
     <Compile Include="PagosBLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

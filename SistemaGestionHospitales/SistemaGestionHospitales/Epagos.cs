@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace EDL
 {
-    public class Epagos
+    public class EPagos
     {
         public int IdPago { get; set; }
         public DateTime Fecha { get; set; }
