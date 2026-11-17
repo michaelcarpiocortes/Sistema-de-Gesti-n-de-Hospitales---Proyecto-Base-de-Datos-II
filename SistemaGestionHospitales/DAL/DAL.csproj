@@ -46,6 +46,7 @@
     <Compile Include="HospitalDAL.cs" />
     <Compile Include="MedicoDAL.cs" />
     <Compile Include="PacienteDAL.cs" />
+    <Compile Include="PagoDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TratamientoDAL.cs" />
   </ItemGroup>

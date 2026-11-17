@@ -16,10 +16,11 @@ namespace UIL
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-           Application.Run(new FrmAgregarMedicos());
-            Application.Run(new FrmAgregarPacientes());
-           Application.Run(new FrmAgregarCita());
-            Application.Run(new FrmConsultarTratamientos());
+         //  Application.Run(new FrmAgregarMedicos());
+           // Application.Run(new FrmAgregarPacientes());
+           //Application.Run(new FrmAgregarCita());
+            //Application.Run(new FrmConsultarTratamientos());
+            Application.Run(new FrmPagosPendientesPacientes());
         }
     }
 }

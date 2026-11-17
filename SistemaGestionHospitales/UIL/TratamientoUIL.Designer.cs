@@ -180,7 +180,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(0, 24);
             this.label8.TabIndex = 7;
-            this.label8.Click += new System.EventHandler(this.label8_Click);
+     
             // 
             // label4
             // 
