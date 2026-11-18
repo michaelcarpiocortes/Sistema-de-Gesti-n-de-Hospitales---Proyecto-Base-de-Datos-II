@@ -94,6 +94,7 @@ namespace UIL
             dgvHistorialPagosPendientes.DataSource = dt;
 
             // Nombres de columnas
+            dgvHistorialPagosPendientes.Columns["IdTratamiento"].Visible = false;
             dgvHistorialPagosPendientes.Columns["Paciente"].HeaderText = "Nombre del paciente";
             dgvHistorialPagosPendientes.Columns["Descripcion"].HeaderText = "Tratamiento";
             dgvHistorialPagosPendientes.Columns["Costo"].HeaderText = "Costo total (₡)";

@@ -69,6 +69,18 @@ namespace UIL
                                 MessageBoxIcon.Warning);
                 return;
             }
+            int PacienteId = Convert.ToInt32(cboPaciente.SelectedValue);
+            DataTable dt = tratamientoBLL.ConsultarTratamientosPaciente(PacienteId);
+            if (dt.Rows.Count == 0)
+            {
+                dgvHistorialTratamientos.DataSource = null;
+
+                MessageBox.Show("El paciente no tiene tratamientos registrados.",
+                                "Información",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                return;
+            }
             int PacienteID = Convert.ToInt32(cboPaciente.SelectedValue);
           dgvHistorialTratamientos.DataSource =  tratamientoBLL.ConsultarTratamientosPaciente(PacienteID);
             dgvHistorialTratamientos.Columns["Fecha"].HeaderText = "Fecha de consulta";
