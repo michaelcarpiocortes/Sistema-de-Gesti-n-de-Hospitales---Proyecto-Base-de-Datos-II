@@ -44,7 +44,9 @@
     <Compile Include="ECita.cs" />
     <Compile Include="EHospital.cs" />
     <Compile Include="EMedico.cs" />
+    <Compile Include="EMetodoPago.cs" />
     <Compile Include="EPaciente.cs" />
+    <Compile Include="EPagos.cs" />
     <Compile Include="ETratamiento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

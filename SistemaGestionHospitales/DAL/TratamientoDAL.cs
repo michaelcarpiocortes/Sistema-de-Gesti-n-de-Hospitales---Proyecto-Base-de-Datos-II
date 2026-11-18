@@ -28,7 +28,7 @@ namespace DAL
                 T.Descripcion,
                 T.Costo
             FROM Cita C
-            LEFT JOIN Tratamiento T
+            INNER JOIN Tratamiento T
                 ON C.IdCita = T.IdCita
             WHERE C.IdPaciente = @IdPaciente
             ORDER BY C.Fecha DESC, C.Hora DESC;";
