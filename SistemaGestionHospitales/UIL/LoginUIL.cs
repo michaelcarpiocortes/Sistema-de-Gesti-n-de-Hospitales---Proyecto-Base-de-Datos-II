@@ -1,0 +1,72 @@
+﻿using System;
+using System.Windows.Forms;
+using EDL;
+using BLL;
+
+
+namespace UIL
+{
+    public partial class FrmLogin : Form
+    {
+        private UsuarioBLL usuarioBLL = new UsuarioBLL();
+
+        public EUsuario UsuarioAutenticado { get; private set; }
+
+        public FrmLogin()
+        {
+            InitializeComponent();
+            
+        }
+      
+
+
+
+        private void btnIniciarSesion_Click_1(object sender, EventArgs e)
+        {
+            try
+            {
+                string correo = txtCorreoElectronico.Text.Trim();
+                string contrasena = txtContrasena.Text;
+
+                EUsuario usuario = usuarioBLL.ValidarLogin(correo, contrasena);
+
+                if (usuario == null)
+                {
+                    MessageBox.Show(
+                        "El correo electrónico o la contraseña son incorrectos.",
+                        "Inicio de sesión",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+
+                    txtContrasena.Clear();
+                    txtContrasena.Focus();
+                    return;
+                }
+
+                UsuarioAutenticado = usuario;
+
+                MessageBox.Show(
+                    "Inicio de sesión exitoso. Bienvenido " + usuario.NombreUsuario,
+                    "Bienvenido",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+
+    }
+}

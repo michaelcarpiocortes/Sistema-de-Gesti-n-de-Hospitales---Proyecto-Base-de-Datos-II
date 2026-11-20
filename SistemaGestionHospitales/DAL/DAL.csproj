@@ -43,6 +43,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CitaDAL.cs" />
+    <Compile Include="RolDAL.cs" />
+    <Compile Include="UsuarioDAL.cs" />
     <Compile Include="HospitalDAL.cs" />
     <Compile Include="MedicoDAL.cs" />
     <Compile Include="MetodoPagoDAL.cs" />

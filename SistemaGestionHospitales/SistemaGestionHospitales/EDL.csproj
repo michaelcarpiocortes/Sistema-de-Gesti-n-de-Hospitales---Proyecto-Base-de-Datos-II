@@ -47,7 +47,9 @@
     <Compile Include="EMetodoPago.cs" />
     <Compile Include="EPaciente.cs" />
     <Compile Include="EPagos.cs" />
+    <Compile Include="ERol.cs" />
     <Compile Include="ETratamiento.cs" />
+    <Compile Include="EUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
