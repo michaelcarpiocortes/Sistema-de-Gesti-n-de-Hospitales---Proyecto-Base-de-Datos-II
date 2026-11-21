@@ -67,6 +67,15 @@ namespace UIL
             }
         }
 
+        private void txtCorreoElectronico_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
 
+                if (!string.IsNullOrWhiteSpace(txtCorreoElectronico.Text))
+                    txtContrasena.Focus();
+            }
+        }
     }
 }

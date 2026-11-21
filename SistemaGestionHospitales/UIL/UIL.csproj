@@ -68,6 +68,12 @@
     <Compile Include="CitaUIL.Designer.cs">
       <DependentUpon>CitaUIL.cs</DependentUpon>
     </Compile>
+    <Compile Include="GestionarUsuariosUIL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GestionarUsuariosUIL.Designer.cs">
+      <DependentUpon>GestionarUsuariosUIL.cs</DependentUpon>
+    </Compile>
     <Compile Include="LoginUIL.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -108,6 +114,9 @@
     </Compile>
     <EmbeddedResource Include="CitaUIL.resx">
       <DependentUpon>CitaUIL.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GestionarUsuariosUIL.resx">
+      <DependentUpon>GestionarUsuariosUIL.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginUIL.resx">
       <DependentUpon>LoginUIL.cs</DependentUpon>

@@ -23,6 +23,7 @@ namespace UIL
             //Application.Run(new FrmPagosPendientesPacientes());
             //Application.Run(new FrmRegistrarPagos());
             Application.Run(new FrmLogin());
+           Application.Run(new FrmGestionarUsuarios());
         }
     }
 }
