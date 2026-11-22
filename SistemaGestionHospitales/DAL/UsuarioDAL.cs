@@ -67,7 +67,44 @@ namespace DAL
 
 
         }
+        public bool ExisteNombreUsuario(string nombreUsuario)
+        {
+            using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            {
+                cnx.Open();
 
+                const string sqlQuery =
+                    "SELECT COUNT(*) FROM Usuario WHERE NombreUsuario = @NombreUsuario";
+
+                using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
+                {
+                    cmd.Parameters.AddWithValue("@NombreUsuario", nombreUsuario);
+
+                    int existe = Convert.ToInt32(cmd.ExecuteScalar());
+
+                    return existe > 0;
+                }
+            }
+        }
+        public bool ExisteCorreoElectronico(string correoElectronico)
+        {
+            using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            {
+                cnx.Open();
+
+                const string sqlQuery =
+                    "SELECT COUNT(*) FROM Usuario WHERE CorreoElectronico = @CorreoElectronico";
+
+                using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
+                {
+                    cmd.Parameters.AddWithValue("@CorreoElectronico", correoElectronico);
+
+                    int existe = Convert.ToInt32(cmd.ExecuteScalar());
+
+                    return existe > 0;
+                }
+            }
+        }
         public int InsertarUsuario(EUsuario usuario)
         {
             using (SqlConnection cnx = new SqlConnection(

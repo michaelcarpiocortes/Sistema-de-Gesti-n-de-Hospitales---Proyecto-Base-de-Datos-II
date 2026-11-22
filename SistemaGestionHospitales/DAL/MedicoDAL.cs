@@ -74,11 +74,12 @@ namespace DAL
                 cnx.Open();
 
                 const string sqlQuery =
-                    "SELECT IdMedico, " +
-                    "CONCAT(Nombre, ' ', Apellido1, ' - ', Especialidad) AS NombreCompleto " +
-                    "FROM Medico " +
-                    "WHERE IdHospital = @IdHospital " +
-                    "ORDER BY Nombre, Apellido1, Apellido2";
+               "SELECT IdMedico, " +
+               "CONCAT(Nombre, ' ', Apellido1, ' - ', Especialidad) AS NombreCompleto, " +
+               "CONCAT(Nombre, ' ', Apellido1, ' ' ,Apellido2) AS NombreUsuario " +
+               "FROM Medico " +
+                "WHERE IdHospital = @IdHospital " +
+               "ORDER BY Nombre, Apellido1, Apellido2";
 
                 using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
                 {

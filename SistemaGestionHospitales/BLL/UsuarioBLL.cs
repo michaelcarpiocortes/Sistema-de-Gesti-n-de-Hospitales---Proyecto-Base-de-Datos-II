@@ -10,6 +10,7 @@ namespace BLL
 {
     public class UsuarioBLL
     {
+        
         private UsuarioDAL usuarioDAL = new UsuarioDAL();
 
          public EUsuario ValidarLogin(string correoElectronico, string contrasena)
@@ -52,7 +53,13 @@ namespace BLL
             if (usuario.IdRol <= 0)
                 throw new Exception("Debe seleccionar un rol válido.");
 
+
             usuario.ContrasenaHash = BCrypt.Net.BCrypt.HashPassword(contrasena);
+            if (usuarioDAL.ExisteNombreUsuario(usuario.NombreUsuario))
+                throw new Exception("El nombre de usuario ya está registrado.");
+
+            if (usuarioDAL.ExisteCorreoElectronico(usuario.CorreoElectronico))
+                throw new Exception("El correo electrónico ya está registrado.");
 
             return usuarioDAL.InsertarUsuario(usuario);
         }
