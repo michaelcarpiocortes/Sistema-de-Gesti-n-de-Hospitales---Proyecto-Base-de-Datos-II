@@ -67,24 +67,24 @@ namespace BLL
         {
             return usuarioDAL.ListarUsuarios();
         }
-        public int ActualizarUsuario(EUsuario usuario)
+        public int ActualizarUsuario(EUsuario usuario, string contrasena)
         {
             if (usuario == null)
                 throw new Exception("Los datos del usuario son obligatorios.");
 
-            if (usuario.IdUsuario <= 0)
-                throw new Exception("El usuario seleccionado no es válido.");
-
-            if (string.IsNullOrWhiteSpace(usuario.NombreUsuario))
-                throw new Exception("Debe ingresar el nombre de usuario.");
+         
 
             if (string.IsNullOrWhiteSpace(usuario.CorreoElectronico))
                 throw new Exception("Debe ingresar el correo electrónico.");
 
-            if (usuario.IdRol <= 0)
-                throw new Exception("Debe seleccionar un rol válido.");
+            string contrasenaHash = null;
 
-            return usuarioDAL.ActualizarUsuario(usuario);
+            if (!string.IsNullOrWhiteSpace(contrasena))
+            {
+                contrasenaHash = BCrypt.Net.BCrypt.HashPassword(contrasena);
+            }
+
+            return usuarioDAL.ActualizarUsuario(usuario, contrasenaHash);
         }
 
 

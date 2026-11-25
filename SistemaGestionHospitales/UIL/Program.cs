@@ -14,16 +14,17 @@ namespace UIL
         [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            //  Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new FrmAgregarMedicos());
-            // Application.Run(new FrmAgregarPacientes());
+            //   Application.Run(new FrmAgregarPacientes());
             //Application.Run(new FrmAgregarCita());
-            //Application.Run(new FrmConsultarTratamientos());
-            //Application.Run(new FrmPagosPendientesPacientes());
-            //Application.Run(new FrmRegistrarPagos());
+            //  Application.Run(new FrmConsultarTratamientos());
+            // Application.Run(new FrmPagosPendientesPacientes());
+            Application.Run(new FrmRegistrarPagos());
            // Application.Run(new FrmLogin());
-           Application.Run(new FrmGestionarUsuarios());
+           // Application.Run(new FrmGestionarUsuarios());
+        
         }
     }
 }

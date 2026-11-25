@@ -209,7 +209,7 @@ namespace DAL
 
             return listaUsuarios;
         }
-        public int ActualizarUsuario(EUsuario usuario)
+        public int ActualizarUsuario(EUsuario usuario, string contrasena)
         {
             using (SqlConnection cnx = new SqlConnection(
                 ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
@@ -217,30 +217,27 @@ namespace DAL
                 string query = @"
         UPDATE Usuario
         SET
-            NombreUsuario = @NombreUsuario,
             CorreoElectronico = @CorreoElectronico,
-            IdRol = @IdRol,
-            IdPaciente = @IdPaciente,
-            IdMedico = @IdMedico
+            ContrasenaHash = CASE
+                WHEN @ContrasenaHash IS NOT NULL
+                THEN @ContrasenaHash
+                ELSE ContrasenaHash
+            END
         WHERE IdUsuario = @IdUsuario;";
 
                 using (SqlCommand cmd = new SqlCommand(query, cnx))
                 {
-                    cmd.Parameters.AddWithValue("@NombreUsuario", usuario.NombreUsuario);
-                    cmd.Parameters.AddWithValue("@CorreoElectronico", usuario.CorreoElectronico);
-                    cmd.Parameters.AddWithValue("@IdRol", usuario.IdRol);
+                    cmd.Parameters.AddWithValue(
+                        "@CorreoElectronico", usuario.CorreoElectronico);
 
-                    cmd.Parameters.AddWithValue("@IdPaciente",
-                        usuario.IdPaciente.HasValue
-                            ? (object)usuario.IdPaciente.Value
-                            : DBNull.Value);
+                    cmd.Parameters.AddWithValue(
+                        "@ContrasenaHash",
+                        string.IsNullOrWhiteSpace(contrasena)
+                            ? (object)DBNull.Value
+                            : contrasena);
 
-                    cmd.Parameters.AddWithValue("@IdMedico",
-                        usuario.IdMedico.HasValue
-                            ? (object)usuario.IdMedico.Value
-                            : DBNull.Value);
-
-                    cmd.Parameters.AddWithValue("@IdUsuario", usuario.IdUsuario);
+                    cmd.Parameters.AddWithValue(
+                        "@IdUsuario", usuario.IdUsuario);
 
                     cnx.Open();
 
