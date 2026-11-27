@@ -107,6 +107,7 @@ namespace UIL
         {
             TraerTratamientosPorPaciente(
          Convert.ToInt32(cboPaciente.SelectedValue));
+            limpiar();
         }
         public void limpiar()
         {
@@ -115,10 +116,7 @@ namespace UIL
             dgvHistorialTratamientos.DataSource = null; 
 
         }
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            limpiar();
-        }
+     
 
         
     }

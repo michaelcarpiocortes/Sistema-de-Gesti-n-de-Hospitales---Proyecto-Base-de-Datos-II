@@ -117,6 +117,7 @@ namespace UIL
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             TraerPagosPendientes(Convert.ToInt32(cboPaciente.SelectedValue));
+            limpiar();
 
         }
         public void limpiar()
@@ -127,9 +128,6 @@ namespace UIL
 
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            limpiar();
-        }
+   
     }
 }

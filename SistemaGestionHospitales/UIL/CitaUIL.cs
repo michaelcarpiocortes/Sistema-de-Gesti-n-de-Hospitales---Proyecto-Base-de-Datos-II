@@ -143,7 +143,7 @@ namespace UIL
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning);
             }
-           
+            limpiar();
 
         }
         public void limpiar()
@@ -228,10 +228,7 @@ namespace UIL
             CargarHorasDisponibles();
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
-        {
-            limpiar();
-        }
+   
 
         private void cboHospitales_KeyDown(object sender, KeyEventArgs e)
         {

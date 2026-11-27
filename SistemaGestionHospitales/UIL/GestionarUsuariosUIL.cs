@@ -1,13 +1,10 @@
 ﻿using BLL;
 using EDL;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using System.Windows.Forms;
 
 namespace UIL
@@ -336,6 +333,7 @@ namespace UIL
         private void btnVerUsuarios_Click(object sender, EventArgs e)
         {
             ListarUsuarios();
+            LimpiarCampos();
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -345,7 +343,7 @@ namespace UIL
             btnRegistrar.Enabled = false;
             btnActualizar.Enabled = true;
             btnEliminar.Enabled = true;
-            btnVerUsuarios.Enabled = false;
+            btnVerUsuarios.Enabled = true;
             if (e.RowIndex < 0)
                 return;
 
@@ -444,10 +442,10 @@ namespace UIL
         }
         private void LimpiarCampos()
         {
-            btnRegistrar.Enabled = false;
-            btnActualizar.Enabled = true;
+            btnRegistrar.Enabled = true;
+            btnActualizar.Enabled = false;
             btnEliminar.Enabled = false;
-            btnVerUsuarios.Enabled = false;
+            btnVerUsuarios.Enabled = true;
             idUsuarioSeleccionado = 0;
 
             txtNombreUsuario.Clear();

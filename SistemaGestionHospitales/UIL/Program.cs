@@ -21,9 +21,10 @@ namespace UIL
             //Application.Run(new FrmAgregarCita());
             //  Application.Run(new FrmConsultarTratamientos());
             // Application.Run(new FrmPagosPendientesPacientes());
-            Application.Run(new FrmRegistrarPagos());
+           // Application.Run(new FrmRegistrarPagos());
            // Application.Run(new FrmLogin());
-           // Application.Run(new FrmGestionarUsuarios());
+        //  Application.Run(new FrmGestionarUsuarios());
+        Application.Run(new FrmMenuPrincipal());
         
         }
     }

@@ -117,6 +117,7 @@ namespace UIL
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Guardar();
+            limpiar();
             
         }
 

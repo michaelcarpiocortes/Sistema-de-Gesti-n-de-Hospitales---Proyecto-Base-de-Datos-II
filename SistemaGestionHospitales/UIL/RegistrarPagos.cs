@@ -230,6 +230,7 @@ namespace UIL
                 MessageBox.Show(ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+            limpiar();
         }
 
         public void limpiar()

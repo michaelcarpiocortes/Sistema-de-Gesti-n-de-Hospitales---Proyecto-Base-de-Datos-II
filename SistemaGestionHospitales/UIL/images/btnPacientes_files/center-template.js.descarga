@@ -1,0 +1,683 @@
+// Widget Template v1.0 · center
+// Modal in the center of the screen: visual on the left, offer on the right.
+// On phones it becomes a full-screen sheet with the visual on top.
+//
+// Portal fields:
+//   Header text      → title
+//   Subheader text   → offer text, one item per line:
+//                        [Black Friday]       badge above the title
+//                        first plain line     subtitle
+//                        - Icons and photos   benefit with a checkmark
+//                        * Until November 30  small note under the button
+//                        [What's included](https://…)  text link under the button
+//   Button text/link → button
+//   Background URL   → visual for desktop (440×520, 2x = 880×1040)
+//   Image URL        → visual for phones (375×368, 2x = 750×736), falls back to the desktop one
+//
+// Shown once per browser: after the first view it never comes back
+// (localStorage + the i8widget cookie for a year).
+;(function () {
+  // <i8-safe-render> DEVOPS-819: widget texts and links from the API, rendered without HTML strings:
+  // the same tags as services/widgetContent.js allows, built as DOM nodes. This block is the
+  // same in every templates/v1/*-template.js; test/templates.test.js keeps the copies equal to
+  // templates/lib/safe-render.js.
+  const I8_INLINE_TAGS = ['b', 'strong', 'i', 'em', 'u', 's']
+  const I8_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' }
+
+  function i8DecodeEntities(text) {
+    return text.replace(/&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]+);/gi, function (entity, name) {
+      const key = name.toLowerCase()
+      if (name[0] !== '#') return Object.prototype.hasOwnProperty.call(I8_ENTITIES, key) ? I8_ENTITIES[key] : entity
+      const code = name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10)
+      return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : entity
+    })
+  }
+
+  // "Get <b>50%</b> off<br>…" -> text nodes, <b>/<i>/…/<br> without attributes; other tags are
+  // dropped and their text stays as text
+  function i8RenderText(el, text) {
+    el.textContent = ''
+    const open = [el]
+    String(text || '').split(/(<\/?[a-zA-Z][a-zA-Z0-9-]*[^>]*>)/).forEach(function (part, index) {
+      const parent = open[open.length - 1]
+      if (index % 2 === 0) {
+        if (part) parent.appendChild(document.createTextNode(i8DecodeEntities(part)))
+        return
+      }
+      const match = part.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)/)
+      const name = match[2].toLowerCase()
+      if (name === 'br') {
+        if (!match[1]) parent.appendChild(document.createElement('br'))
+      } else if (I8_INLINE_TAGS.indexOf(name) !== -1) {
+        if (!match[1]) open.push(parent.appendChild(document.createElement(name)))
+        else if (open.length > 1 && parent.tagName.toLowerCase() === name) open.pop()
+      }
+    })
+  }
+
+  // an https link as it is, else '' (no link, no image): nothing that leaves url("…") or href
+  function i8SafeUrl(value) {
+    if (typeof value !== 'string' || /["'()\\<>`\s]/.test(value)) return ''
+    try {
+      return new URL(value).protocol === 'https:' ? value : ''
+    } catch (e) {
+      return ''
+    }
+  }
+  // </i8-safe-render>
+
+  const TEMPLATE = 'center'
+
+  const defaultParams = {
+    title: 'A year of AI and graphics for $149',
+    subtitle:
+      '[Black Friday]\n12 months for $149 instead of $228\n- Icons, illustrations and photos\n- Music and 3D models\n- AI credits for Icons8 generators\n- No credit line in your work\n* Until November 30, 11:59\u00A0PM\u00A0ET. Then $228 a\u00A0year',
+    buttonName: 'Get a year for $149',
+    buttonLink: 'https://icons8.com/black-friday',
+    imageBg: 'https://widget-builder.icons8.com/templates/v1/bf2026-popup-desktop.webp',
+    icon: 'https://widget-builder.icons8.com/templates/v1/bf2026-popup-mobile.webp',
+    modalBackground: '#FFFFFF',
+    buttonBackground: '#1FB141',
+    titleColor: 'rgba(0, 0, 0, 0.9)',
+    subTitleColor: 'rgba(0, 0, 0, 0.55)',
+    buttonTitleColor: '#FFFFFF',
+    widgetCloseColor: 'rgba(0, 0, 0, 0.9)',
+    delay: 2000,
+  }
+
+  const checkIcon = /*html*/ `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 1.66667C5.405 1.66667 1.66667 5.405 1.66667 10C1.66667 14.595 5.405 18.3333 10 18.3333C14.595 18.3333 18.3333 14.595 18.3333 10C18.3333 5.405 14.595 1.66667 10 1.66667ZM13.5671 8.56708L9.40042 12.7337C9.27833 12.8558 9.11833 12.9167 8.95833 12.9167C8.79833 12.9167 8.63833 12.8558 8.51625 12.7337L6.43292 10.6504C6.18875 10.4062 6.18875 10.0108 6.43292 9.76667C6.67708 9.5225 7.0725 9.5225 7.31667 9.76667L8.95792 11.4079L12.6825 7.68333C12.9267 7.43917 13.3221 7.43917 13.5662 7.68333C13.8104 7.9275 13.8108 8.32292 13.5671 8.56708Z" fill="#1FB141"/></svg>`
+
+  const closeIcon = /*html*/ `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.7432 6.48926C16.5451 6.49393 16.3569 6.57679 16.2197 6.71973L12 10.9395L7.78027 6.71973C7.71037 6.64773 7.62672 6.5905 7.53429 6.55142C7.44187 6.51233 7.34254 6.49219 7.24219 6.49219C7.09293 6.49222 6.94707 6.53679 6.82328 6.62019C6.69949 6.70358 6.6034 6.82202 6.5473 6.96033C6.49119 7.09865 6.47763 7.25056 6.50835 7.39662C6.53907 7.54269 6.61267 7.67627 6.71973 7.78027L10.9395 12L6.71973 16.2197C6.64775 16.2888 6.59028 16.3716 6.5507 16.4632C6.51111 16.5548 6.49019 16.6534 6.48918 16.7532C6.48817 16.8529 6.50707 16.9519 6.54479 17.0443C6.5825 17.1367 6.63827 17.2206 6.70883 17.2912C6.77939 17.3617 6.86332 17.4175 6.9557 17.4552C7.04808 17.4929 7.14706 17.5118 7.24684 17.5108C7.34662 17.5098 7.4452 17.4889 7.53679 17.4493C7.62839 17.4097 7.71116 17.3523 7.78027 17.2803L12 13.0605L16.2197 17.2803C16.2888 17.3523 16.3716 17.4097 16.4632 17.4493C16.5548 17.4889 16.6534 17.5098 16.7532 17.5108C16.8529 17.5118 16.9519 17.4929 17.0443 17.4552C17.1367 17.4175 17.2206 17.3617 17.2912 17.2912C17.3617 17.2206 17.4175 17.1367 17.4552 17.0443C17.4929 16.9519 17.5118 16.8529 17.5108 16.7532C17.5098 16.6534 17.4889 16.5548 17.4493 16.4632C17.4097 16.3716 17.3523 16.2888 17.2803 16.2197L13.0605 12L17.2803 7.78027C17.3893 7.67559 17.4642 7.5404 17.4951 7.39242C17.526 7.24444 17.5115 7.09058 17.4534 6.951C17.3953 6.81143 17.2965 6.69266 17.1697 6.61026C17.043 6.52787 16.8943 6.48569 16.7432 6.48926Z" fill="currentColor"/></svg>`
+
+  const widgetContainer = document.createElement('div')
+  const styleSheet = document.createElement('style')
+  styleSheet.id = 'i8-center-widget-styles'
+
+  styleSheet.textContent = /*css*/ `
+    .i8-center-widget {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.4);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      opacity: 0;
+      transition: opacity .2s ease-out;
+    }
+
+    .i8-center-widget *,
+    .i8-center-widget *::before,
+    .i8-center-widget *::after {
+      box-sizing: border-box;
+    }
+
+    .i8-center-widget.is-active {
+      display: flex;
+    }
+
+    .i8-center-widget.is-visible {
+      opacity: 1;
+    }
+
+    .i8-center-widget__dialog {
+      position: relative;
+      display: flex;
+      width: 880px;
+      max-width: 100%;
+      min-height: 520px;
+      max-height: calc(100vh - 48px);
+      overflow: hidden;
+      background: #FFFFFF;
+      border-radius: 8px;
+      box-shadow: 0 0 1px rgba(0, 0, 0, 0.2), 0 12px 24px -6px rgba(0, 0, 0, 0.1);
+      transform: translateY(8px) scale(.98);
+      transition: transform .2s ease-out;
+      outline: none;
+    }
+
+    .i8-center-widget.is-visible .i8-center-widget__dialog {
+      transform: none;
+    }
+
+    .i8-center-widget__visual {
+      flex: 0 0 440px;
+      background-color: #1A1A1A;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .i8-center-widget__content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 56px 40px 40px;
+      overflow-y: auto;
+    }
+
+    .i8-center-widget__heading {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .i8-center-widget__badge {
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+    }
+
+    /* text-align: the site centers every h1/h2 (h1, h2, h5, h6 { text-align: center } on /icons) */
+    .i8-center-widget__title {
+      margin: 0;
+      text-align: left;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 40px;
+      letter-spacing: -0.6px;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+
+    .i8-center-widget__subtitle {
+      margin: 0;
+      text-align: left;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.1px;
+      white-space: pre-line;
+    }
+
+    .i8-center-widget__benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* margin: site list styles (Ouch pages add 13px under every li) must not reach the popup */
+    .i8-center-widget .i8-center-widget__benefit {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: rgba(0, 0, 0, 0.9);
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.1px;
+    }
+
+    .i8-center-widget__benefit svg {
+      flex-shrink: 0;
+    }
+
+    .i8-center-widget__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .i8-center-widget__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: -0.1px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter .2s ease-out, transform .1s ease-out;
+    }
+
+    .i8-center-widget__btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .i8-center-widget__btn:active {
+      transform: scale(.99);
+    }
+
+    .i8-center-widget__btn:focus-visible,
+    .i8-center-widget__link:focus-visible {
+      outline: 2px solid #1A1A1A;
+      outline-offset: 2px;
+    }
+
+    .i8-center-widget__close:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    /* the [text](url) line: a secondary button under the main one (owner 16.11: the bare link sat too close) */
+    .i8-center-widget__link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.05);
+      color: rgba(0, 0, 0, 0.9);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: -0.1px;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color .2s ease-out, transform .1s ease-out;
+    }
+
+    .i8-center-widget__link:hover {
+      background: rgba(0, 0, 0, 0.1);
+      color: rgba(0, 0, 0, 0.9);
+      text-decoration: none;
+    }
+
+    .i8-center-widget__link:active {
+      transform: scale(.99);
+    }
+
+    .i8-center-widget__link[hidden] {
+      display: none;
+    }
+
+    .i8-center-widget__note {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.55);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: -0.1px;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .i8-center-widget__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+      transition: background .2s ease-out;
+    }
+
+    .i8-center-widget__close:hover {
+      background: rgba(0, 0, 0, 0.05);
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    .i8-center-widget [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .i8-center-widget {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .i8-center-widget__dialog {
+        flex-direction: column;
+        width: 100%;
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
+        overflow-y: auto;
+        transform: none;
+      }
+
+      .i8-center-widget__visual {
+        flex: 0 0 auto;
+        width: 100%;
+        aspect-ratio: 375 / 368;
+        max-height: 50vh;
+        background-image: var(--i8-center-visual-mobile) !important;
+      }
+
+      .i8-center-widget__content {
+        flex: 1 0 auto;
+        padding: 24px 24px 32px;
+        gap: 20px;
+        overflow: visible;
+      }
+
+      .i8-center-widget__title {
+        font-size: 24px;
+        line-height: 32px;
+        letter-spacing: -0.4px;
+      }
+
+      .i8-center-widget__actions {
+        margin-top: 0;
+      }
+
+      /* on phones the cross sits on the picture in a white circle, so it stays dark */
+      .i8-center-widget__close {
+        width: 36px;
+        height: 36px;
+        color: rgba(0, 0, 0, 0.9) !important;
+        background: #FFFFFF;
+        box-shadow: 0 0 1px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .i8-center-widget__close:hover {
+        background: #FFFFFF;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .i8-center-widget,
+      .i8-center-widget__dialog {
+        transition: none;
+      }
+    }
+  `
+
+  widgetContainer.innerHTML = /*html*/ `
+    <div class="i8-center-widget">
+      <div class="i8-center-widget__dialog" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="i8-center-widget-title">
+        <div class="i8-center-widget__visual" aria-hidden="true"></div>
+        <div class="i8-center-widget__content">
+          <div class="i8-center-widget__heading">
+            <span class="i8-center-widget__badge" hidden></span>
+            <h2 class="i8-center-widget__title" id="i8-center-widget-title"></h2>
+            <p class="i8-center-widget__subtitle" hidden></p>
+          </div>
+          <ul class="i8-center-widget__benefits" hidden></ul>
+          <div class="i8-center-widget__actions">
+            <a class="i8-center-widget__btn" target="_blank" rel="noopener"></a>
+            <a class="i8-center-widget__link" target="_blank" rel="noopener" hidden></a>
+            <p class="i8-center-widget__note" hidden></p>
+          </div>
+        </div>
+        <button class="i8-center-widget__close" type="button" aria-label="Close">${closeIcon}</button>
+      </div>
+    </div>
+  `
+
+  if (!document.querySelector('#i8-center-widget')) {
+    document.head.appendChild(styleSheet)
+    widgetContainer.id = 'i8-center-widget'
+    document.body.appendChild(widgetContainer)
+  }
+
+  function dispatchWidgetEvent(eventName, data) {
+    try {
+      const userId = document.cookie.split('; ').find(row => row.startsWith('icons8-uid='))?.split('=')[1] || ''
+      const cid = document.cookie.split('; ').find(row => row.startsWith('icons8-cid='))?.split('=')[1] || ''
+      let allowances = []
+
+      try {
+        const pinia = window.__NUXT__?.pinia
+        const user = pinia?.['auth-v3']?.user
+
+        if (user?.allowances) {
+          allowances = Object.values(user.allowances)
+            .filter(a => a && typeof a === 'object')
+            .map(a => a.resource)
+            .filter(Boolean)
+        }
+      } catch (e) {
+      }
+
+      window.dispatchEvent(new CustomEvent(eventName, {
+        detail: {
+          timestamp: new Date().toISOString(),
+          userId,
+          cid,
+          allowances,
+          ...data
+        }
+      }))
+    } catch (error) {
+    }
+  }
+
+  // Splits the subheader text into badge, subtitle, benefits and note
+  // center shows text: <br> is a line break, entities are characters
+  function parseOffer(text) {
+    const offer = { badge: '', subtitle: [], benefits: [], note: [], link: null }
+
+    String(text || '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean)
+      .forEach(line => {
+        const link = line.match(/^\[(.+?)\]\((\S+)\)$/)
+        const badge = line.match(/^\[(.+)\]$/)
+        if (link) offer.link = { text: link[1], url: link[2] }
+        else if (badge) offer.badge = badge[1]
+        else if (/^[-•]\s+/.test(line)) offer.benefits.push(line.replace(/^[-•]\s+/, ''))
+        else if (/^\*\s+/.test(line)) offer.note.push(line.replace(/^\*\s+/, ''))
+        else offer.subtitle.push(line)
+      })
+
+    return offer
+  }
+
+  function storageKey(id) {
+    return `i8widget-seen-${id}`
+  }
+
+  function wasSeen(id) {
+    try {
+      return !!window.localStorage.getItem(storageKey(id))
+    } catch (e) {
+      return false
+    }
+  }
+
+  function markSeen(id) {
+    try {
+      window.localStorage.setItem(storageKey(id), new Date().toISOString())
+    } catch (e) {
+    }
+    const date = new Date()
+    date.setTime(date.getTime() + (365 * 24 * 60 * 60 * 1000))
+    document.cookie = `i8widget=${id}; expires=${date.toUTCString()}; path=/`
+  }
+
+  window.initWidget = function (options = {}) {
+    // The loader passes undefined for fields that are empty in the portal
+    const params = { ...defaultParams }
+    Object.keys(options).forEach(key => {
+      if (options[key] !== undefined && options[key] !== null && options[key] !== '') params[key] = options[key]
+    })
+
+    if (params.id && wasSeen(params.id)) return
+
+    const offer = parseOffer(params.subtitle)
+    const eventData = {
+      widgetId: params.id,
+      template: TEMPLATE,
+      title: params.title,
+      subtitle: params.subtitle,
+      buttonName: params.buttonName,
+      buttonLink: params.buttonLink
+    }
+
+    const widget = document.querySelector('.i8-center-widget')
+    const dialog = widget.querySelector('.i8-center-widget__dialog')
+    const visual = widget.querySelector('.i8-center-widget__visual')
+    const badge = widget.querySelector('.i8-center-widget__badge')
+    const title = widget.querySelector('.i8-center-widget__title')
+    const subtitle = widget.querySelector('.i8-center-widget__subtitle')
+    const benefits = widget.querySelector('.i8-center-widget__benefits')
+    const button = widget.querySelector('.i8-center-widget__btn')
+    const note = widget.querySelector('.i8-center-widget__note')
+    const textLink = widget.querySelector('.i8-center-widget__link')
+    const close = widget.querySelector('.i8-center-widget__close')
+
+    dialog.style.background = params.modalBackground
+    const imageBg = i8SafeUrl(params.imageBg)
+    const icon = i8SafeUrl(params.icon) || imageBg
+    if (imageBg) visual.style.backgroundImage = `url("${imageBg}")`
+    if (icon) visual.style.setProperty('--i8-center-visual-mobile', `url("${icon}")`)
+
+    badge.textContent = i8DecodeEntities(offer.badge)
+    badge.hidden = !offer.badge
+
+    // <b>, <i> and the rest render as in the other templates instead of showing as text
+    i8RenderText(title, params.title)
+    title.style.color = params.titleColor
+
+    i8RenderText(subtitle, offer.subtitle.join('<br>'))
+    subtitle.style.color = params.subTitleColor
+    subtitle.hidden = !offer.subtitle.length
+
+    benefits.innerHTML = ''
+    offer.benefits.forEach(text => {
+      const item = document.createElement('li')
+      item.className = 'i8-center-widget__benefit'
+      // benefits read as body text: title color, so a dark popup from the portal stays readable
+      item.style.color = params.titleColor
+      item.innerHTML = checkIcon
+      const label = document.createElement('span')
+      i8RenderText(label, text)
+      item.appendChild(label)
+      benefits.appendChild(item)
+    })
+    benefits.hidden = !offer.benefits.length
+
+    // a span keeps the spaces around <b>: the button is a flex box and would drop them
+    const buttonLabel = document.createElement('span')
+    i8RenderText(buttonLabel, params.buttonName)
+    button.replaceChildren(buttonLabel)
+    const link = i8SafeUrl(params.buttonLink)
+    if (link) button.href = link
+    else {
+      // no link: the button only closes, and stays reachable from the keyboard
+      button.removeAttribute('href')
+      button.tabIndex = 0
+    }
+    button.style.background = params.buttonBackground
+    button.style.color = params.buttonTitleColor
+
+    // the second way: a text link under the button, only with a text and an https address
+    const textLinkUrl = offer.link ? i8SafeUrl(offer.link.url) : ''
+    textLink.textContent = textLinkUrl ? offer.link.text : ''
+    if (textLinkUrl) textLink.href = textLinkUrl
+    textLink.style.color = params.titleColor
+    textLink.hidden = !textLinkUrl
+
+    i8RenderText(note, offer.note.join('<br>'))
+    note.style.color = params.subTitleColor
+
+    close.style.color = params.widgetCloseColor
+    note.hidden = !offer.note.length
+
+    let previousFocus = null
+    let previousOverflow = ''
+
+    function onKeydown(e) {
+      if (e.key === 'Escape') {
+        hideWidget()
+        return
+      }
+
+      // Keep Tab inside the dialog
+      if (e.key === 'Tab') {
+        const focusable = textLinkUrl ? [button, textLink, close] : [button, close]
+        const index = focusable.indexOf(document.activeElement)
+        if (index === -1) {
+          e.preventDefault()
+          focusable[e.shiftKey ? focusable.length - 1 : 0].focus()
+        } else if (e.shiftKey && index === 0) {
+          e.preventDefault()
+          focusable[focusable.length - 1].focus()
+        } else if (!e.shiftKey && index === focusable.length - 1) {
+          e.preventDefault()
+          focusable[0].focus()
+        }
+      }
+    }
+
+    function showWidget() {
+      if (params.id) markSeen(params.id)
+
+      previousFocus = document.activeElement
+      previousOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+
+      widget.classList.add('is-active')
+      requestAnimationFrame(() => {
+        widget.classList.add('is-visible')
+        dialog.focus({ preventScroll: true })
+      })
+      document.addEventListener('keydown', onKeydown)
+
+      dispatchWidgetEvent('widgetView', eventData)
+    }
+
+    function hideWidget(skipEvent = false) {
+      if (!widget.classList.contains('is-active')) return
+
+      if (!skipEvent) {
+        dispatchWidgetEvent('widgetClose', { ...eventData, action: 'close' })
+      }
+
+      document.removeEventListener('keydown', onKeydown)
+      document.body.style.overflow = previousOverflow
+      widget.classList.remove('is-visible')
+
+      setTimeout(() => {
+        widget.classList.remove('is-active')
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true })
+      }, 200)
+    }
+
+    button.addEventListener('click', () => {
+      dispatchWidgetEvent('widgetClick', { ...eventData, element: 'button' })
+      hideWidget(true)
+    })
+
+    if (textLinkUrl) {
+      textLink.addEventListener('click', () => {
+        dispatchWidgetEvent('widgetClick', { ...eventData, element: 'link', buttonName: offer.link.text, buttonLink: textLinkUrl })
+        hideWidget(true)
+      })
+    }
+
+    close.addEventListener('click', () => hideWidget())
+
+    // Click on the dimmed area outside the dialog closes it
+    widget.addEventListener('click', e => {
+      if (e.target === widget) hideWidget()
+    })
+
+    setTimeout(showWidget, Number(params.delay) || 0)
+  }
+})()
