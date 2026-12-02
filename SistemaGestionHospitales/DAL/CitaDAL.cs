@@ -95,6 +95,41 @@ namespace DAL
                 }
             }
         }
+        public DataTable ConsultarCitasPorHospital(int idHospital)
+        {
+            using (SqlConnection cnx = new SqlConnection(ConfigurationManager.ConnectionStrings["cnnString"].ToString()))
+            {
+                const string sqlQuery = @"
+            SELECT
+                c.IdCita,
+                c.Fecha,
+                c.Hora,
+                CONCAT(p.Nombre, ' ', p.Apellido1, ' ', ISNULL(p.Apellido2, '')) AS Paciente,
+                CONCAT(m.Nombre, ' ', m.Apellido1, ' ', m.Apellido2) AS Medico,
+                m.Especialidad,
+                c.Diagnostico
+            FROM Cita c
+            INNER JOIN Paciente p
+                ON c.IdPaciente = p.IdPaciente
+            INNER JOIN Medico m
+                ON c.IdMedico = m.IdMedico
+            WHERE c.IdHospital = @IdHospital
+            ORDER BY c.Fecha, c.Hora;";
+
+                using (SqlCommand cmd = new SqlCommand(sqlQuery, cnx))
+                {
+                    cmd.Parameters.AddWithValue("@IdHospital", idHospital);
+
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+
+                        return dt;
+                    }
+                }
+            }
+        }
 
 
     }

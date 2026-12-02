@@ -24,6 +24,16 @@ namespace BLL
             return citaDAL.ObtenerHorasDisponibles(
                 idMedico, fecha);
         }
+        public DataTable ConsultarCitasPorHospital(int idHospital)
+        {
+            if (idHospital <= 0)
+            {
+                throw new ArgumentException("Debe seleccionar un hospital válido.");
+            }
 
+            CitaDAL citaDAL = new CitaDAL();
+
+            return citaDAL.ConsultarCitasPorHospital(idHospital);
+        }
     }
 }

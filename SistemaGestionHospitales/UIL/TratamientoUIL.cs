@@ -95,12 +95,12 @@ namespace UIL
 
             // Ajustar encabezados
             dgvHistorialTratamientos.ColumnHeadersDefaultCellStyle.Font =
-            new Font("Segoe UI", 14, FontStyle.Bold);
+            new Font("Segoe UI", 10, FontStyle.Bold);
             // Llenar ancho
             dgvHistorialTratamientos.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
             dgvHistorialTratamientos.DefaultCellStyle.Font =
-            new Font("Segoe UI", 10);
+            new Font("Segoe UI", 8);
         }
 
         private void btnConsultar_Click(object sender, EventArgs e)

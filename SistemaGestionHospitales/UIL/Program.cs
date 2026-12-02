@@ -25,6 +25,7 @@ namespace UIL
            // Application.Run(new FrmLogin());
         //  Application.Run(new FrmGestionarUsuarios());
         Application.Run(new FrmMenuPrincipal());
+            Application.Run(new ConsusltarCitasUIL());
         
         }
     }
