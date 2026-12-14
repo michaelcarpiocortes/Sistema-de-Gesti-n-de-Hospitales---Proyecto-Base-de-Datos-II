@@ -41,17 +41,17 @@
             this.btnVerTratamientos = new System.Windows.Forms.Button();
             this.btnPagosPendientes = new System.Windows.Forms.Button();
             this.btnRegistrarPagos = new System.Windows.Forms.Button();
-            this.btbRegistrarCitas = new System.Windows.Forms.Button();
-            this.btnRegistrarHospitales = new System.Windows.Forms.Button();
+            this.btnRegistrarCitas = new System.Windows.Forms.Button();
             this.btnRegistrarPacientes = new System.Windows.Forms.Button();
             this.btnRegistrarMedicos = new System.Windows.Forms.Button();
-            this.btnInicio = new System.Windows.Forms.Button();
+            this.btnCitas = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel7 = new System.Windows.Forms.Panel();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
@@ -69,13 +69,13 @@
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             this.panel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.panel9.SuspendLayout();
@@ -84,7 +84,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.panel11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -154,11 +153,10 @@
             this.panel3.Controls.Add(this.btnVerTratamientos);
             this.panel3.Controls.Add(this.btnPagosPendientes);
             this.panel3.Controls.Add(this.btnRegistrarPagos);
-            this.panel3.Controls.Add(this.btbRegistrarCitas);
-            this.panel3.Controls.Add(this.btnRegistrarHospitales);
+            this.panel3.Controls.Add(this.btnRegistrarCitas);
             this.panel3.Controls.Add(this.btnRegistrarPacientes);
             this.panel3.Controls.Add(this.btnRegistrarMedicos);
-            this.panel3.Controls.Add(this.btnInicio);
+            this.panel3.Controls.Add(this.btnCitas);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.panel3.Location = new System.Drawing.Point(40, 140);
@@ -173,7 +171,7 @@
             this.btnGestionarUsuarios.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.btnGestionarUsuarios.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnGestionarUsuarios.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnGestionarUsuarios.Location = new System.Drawing.Point(22, 611);
+            this.btnGestionarUsuarios.Location = new System.Drawing.Point(22, 605);
             this.btnGestionarUsuarios.Name = "btnGestionarUsuarios";
             this.btnGestionarUsuarios.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnGestionarUsuarios.Size = new System.Drawing.Size(206, 38);
@@ -181,11 +179,12 @@
             this.btnGestionarUsuarios.Text = "Gestionar Usuarios";
             this.btnGestionarUsuarios.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnGestionarUsuarios.UseVisualStyleBackColor = false;
+            this.btnGestionarUsuarios.Click += new System.EventHandler(this.btnGestionarUsuarios_Click);
             // 
             // panel6
             // 
             this.panel6.BackColor = System.Drawing.Color.White;
-            this.panel6.Location = new System.Drawing.Point(22, 680);
+            this.panel6.Location = new System.Drawing.Point(22, 675);
             this.panel6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(206, 2);
@@ -207,6 +206,7 @@
             this.btnCerrarSesion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCerrarSesion.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCerrarSesion.UseVisualStyleBackColor = false;
+            this.btnCerrarSesion.Click += new System.EventHandler(this.btnCerrarSesion_Click);
             // 
             // btnVerTratamientos
             // 
@@ -215,7 +215,7 @@
             this.btnVerTratamientos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.btnVerTratamientos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnVerTratamientos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnVerTratamientos.Location = new System.Drawing.Point(21, 540);
+            this.btnVerTratamientos.Location = new System.Drawing.Point(21, 528);
             this.btnVerTratamientos.Name = "btnVerTratamientos";
             this.btnVerTratamientos.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnVerTratamientos.Size = new System.Drawing.Size(206, 38);
@@ -223,6 +223,7 @@
             this.btnVerTratamientos.Text = "Ver Tratamientos";
             this.btnVerTratamientos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnVerTratamientos.UseVisualStyleBackColor = false;
+            this.btnVerTratamientos.Click += new System.EventHandler(this.btnVerTratamientos_Click);
             // 
             // btnPagosPendientes
             // 
@@ -231,7 +232,7 @@
             this.btnPagosPendientes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.btnPagosPendientes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnPagosPendientes.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPagosPendientes.Location = new System.Drawing.Point(21, 469);
+            this.btnPagosPendientes.Location = new System.Drawing.Point(21, 451);
             this.btnPagosPendientes.Name = "btnPagosPendientes";
             this.btnPagosPendientes.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnPagosPendientes.Size = new System.Drawing.Size(206, 38);
@@ -239,6 +240,7 @@
             this.btnPagosPendientes.Text = "Pagos Pendientes";
             this.btnPagosPendientes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPagosPendientes.UseVisualStyleBackColor = false;
+            this.btnPagosPendientes.Click += new System.EventHandler(this.btnPagosPendientes_Click);
             // 
             // btnRegistrarPagos
             // 
@@ -247,7 +249,7 @@
             this.btnRegistrarPagos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.btnRegistrarPagos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnRegistrarPagos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarPagos.Location = new System.Drawing.Point(21, 398);
+            this.btnRegistrarPagos.Location = new System.Drawing.Point(21, 374);
             this.btnRegistrarPagos.Name = "btnRegistrarPagos";
             this.btnRegistrarPagos.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnRegistrarPagos.Size = new System.Drawing.Size(206, 38);
@@ -255,38 +257,24 @@
             this.btnRegistrarPagos.Text = "Registrar Pagos";
             this.btnRegistrarPagos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRegistrarPagos.UseVisualStyleBackColor = false;
+            this.btnRegistrarPagos.Click += new System.EventHandler(this.btnRegistrarPagos_Click);
             // 
-            // btbRegistrarCitas
+            // btnRegistrarCitas
             // 
-            this.btbRegistrarCitas.BackColor = System.Drawing.Color.White;
-            this.btbRegistrarCitas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btbRegistrarCitas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.btbRegistrarCitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
-            this.btbRegistrarCitas.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btbRegistrarCitas.Location = new System.Drawing.Point(21, 327);
-            this.btbRegistrarCitas.Name = "btbRegistrarCitas";
-            this.btbRegistrarCitas.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-            this.btbRegistrarCitas.Size = new System.Drawing.Size(206, 38);
-            this.btbRegistrarCitas.TabIndex = 6;
-            this.btbRegistrarCitas.Text = "Registrar Citas";
-            this.btbRegistrarCitas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btbRegistrarCitas.UseVisualStyleBackColor = false;
-            // 
-            // btnRegistrarHospitales
-            // 
-            this.btnRegistrarHospitales.BackColor = System.Drawing.Color.White;
-            this.btnRegistrarHospitales.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRegistrarHospitales.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.btnRegistrarHospitales.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
-            this.btnRegistrarHospitales.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarHospitales.Location = new System.Drawing.Point(21, 256);
-            this.btnRegistrarHospitales.Name = "btnRegistrarHospitales";
-            this.btnRegistrarHospitales.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-            this.btnRegistrarHospitales.Size = new System.Drawing.Size(206, 38);
-            this.btnRegistrarHospitales.TabIndex = 4;
-            this.btnRegistrarHospitales.Text = "Registrar Hospitales";
-            this.btnRegistrarHospitales.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarHospitales.UseVisualStyleBackColor = false;
+            this.btnRegistrarCitas.BackColor = System.Drawing.Color.White;
+            this.btnRegistrarCitas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegistrarCitas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRegistrarCitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
+            this.btnRegistrarCitas.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegistrarCitas.Location = new System.Drawing.Point(21, 297);
+            this.btnRegistrarCitas.Name = "btnRegistrarCitas";
+            this.btnRegistrarCitas.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.btnRegistrarCitas.Size = new System.Drawing.Size(206, 38);
+            this.btnRegistrarCitas.TabIndex = 6;
+            this.btnRegistrarCitas.Text = "Registrar Citas";
+            this.btnRegistrarCitas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegistrarCitas.UseVisualStyleBackColor = false;
+            this.btnRegistrarCitas.Click += new System.EventHandler(this.btbRegistrarCitas_Click);
             // 
             // btnRegistrarPacientes
             // 
@@ -295,7 +283,7 @@
             this.btnRegistrarPacientes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRegistrarPacientes.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnRegistrarPacientes.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarPacientes.Location = new System.Drawing.Point(21, 114);
+            this.btnRegistrarPacientes.Location = new System.Drawing.Point(21, 143);
             this.btnRegistrarPacientes.Name = "btnRegistrarPacientes";
             this.btnRegistrarPacientes.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnRegistrarPacientes.Size = new System.Drawing.Size(206, 38);
@@ -303,6 +291,7 @@
             this.btnRegistrarPacientes.Text = "Registrar Pacientes";
             this.btnRegistrarPacientes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRegistrarPacientes.UseVisualStyleBackColor = false;
+            this.btnRegistrarPacientes.Click += new System.EventHandler(this.btnRegistrarPacientes_Click);
             // 
             // btnRegistrarMedicos
             // 
@@ -311,7 +300,7 @@
             this.btnRegistrarMedicos.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.btnRegistrarMedicos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
             this.btnRegistrarMedicos.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRegistrarMedicos.Location = new System.Drawing.Point(21, 185);
+            this.btnRegistrarMedicos.Location = new System.Drawing.Point(21, 220);
             this.btnRegistrarMedicos.Name = "btnRegistrarMedicos";
             this.btnRegistrarMedicos.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
             this.btnRegistrarMedicos.Size = new System.Drawing.Size(206, 38);
@@ -319,22 +308,24 @@
             this.btnRegistrarMedicos.Text = "Registrar Médicos";
             this.btnRegistrarMedicos.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRegistrarMedicos.UseVisualStyleBackColor = false;
+            this.btnRegistrarMedicos.Click += new System.EventHandler(this.btnRegistrarMedicos_Click);
             // 
-            // btnInicio
+            // btnCitas
             // 
-            this.btnInicio.BackColor = System.Drawing.Color.White;
-            this.btnInicio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInicio.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.btnInicio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
-            this.btnInicio.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInicio.Location = new System.Drawing.Point(21, 43);
-            this.btnInicio.Name = "btnInicio";
-            this.btnInicio.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
-            this.btnInicio.Size = new System.Drawing.Size(206, 38);
-            this.btnInicio.TabIndex = 1;
-            this.btnInicio.Text = "Citas";
-            this.btnInicio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInicio.UseVisualStyleBackColor = false;
+            this.btnCitas.BackColor = System.Drawing.Color.White;
+            this.btnCitas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCitas.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCitas.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(56)))), ((int)(((byte)(95)))));
+            this.btnCitas.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCitas.Location = new System.Drawing.Point(21, 66);
+            this.btnCitas.Name = "btnCitas";
+            this.btnCitas.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.btnCitas.Size = new System.Drawing.Size(206, 38);
+            this.btnCitas.TabIndex = 1;
+            this.btnCitas.Text = "Citas";
+            this.btnCitas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCitas.UseVisualStyleBackColor = false;
+            this.btnCitas.Click += new System.EventHandler(this.btnInicio_Click);
             // 
             // label1
             // 
@@ -401,6 +392,16 @@
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(997, 122);
             this.panel7.TabIndex = 6;
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox7.Image")));
+            this.pictureBox7.Location = new System.Drawing.Point(19, 9);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(101, 99);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            this.pictureBox7.TabIndex = 1;
+            this.pictureBox7.TabStop = false;
             // 
             // label5
             // 
@@ -583,20 +584,11 @@
             this.pictureBox6.TabIndex = 2;
             this.pictureBox6.TabStop = false;
             // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox7.Image")));
-            this.pictureBox7.Location = new System.Drawing.Point(19, 9);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(101, 99);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.pictureBox7.TabIndex = 1;
-            this.pictureBox7.TabStop = false;
-            // 
             // FrmMenuPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(1358, 891);
             this.Controls.Add(this.panel11);
             this.Controls.Add(this.panel10);
@@ -606,9 +598,11 @@
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
+            this.MaximizeBox = false;
             this.Name = "FrmMenuPrincipal";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Menú principal";
+            this.Load += new System.EventHandler(this.FrmMenuPrincipal_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -619,6 +613,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.panel7.ResumeLayout(false);
             this.panel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
@@ -631,7 +626,6 @@
             this.panel11.ResumeLayout(false);
             this.panel11.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -648,15 +642,14 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button btnGestionarUsuarios;
-        private System.Windows.Forms.Button btnRegistrarHospitales;
         private System.Windows.Forms.Button btnRegistrarPacientes;
         private System.Windows.Forms.Button btnRegistrarMedicos;
-        private System.Windows.Forms.Button btnInicio;
+        private System.Windows.Forms.Button btnCitas;
         private System.Windows.Forms.Button btnCerrarSesion;
         private System.Windows.Forms.Button btnVerTratamientos;
         private System.Windows.Forms.Button btnPagosPendientes;
         private System.Windows.Forms.Button btnRegistrarPagos;
-        private System.Windows.Forms.Button btbRegistrarCitas;
+        private System.Windows.Forms.Button btnRegistrarCitas;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label2;

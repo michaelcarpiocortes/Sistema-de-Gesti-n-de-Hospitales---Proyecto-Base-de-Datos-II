@@ -28,7 +28,7 @@ namespace DAL
                 U.IdMedico
             FROM Usuario U
             INNER JOIN Rol R ON U.IdRol = R.IdRol
-            WHERE U.CorreoElectronico = @CorreoElectronico;";
+            WHERE U.CorreoElectronico COLLATE Latin1_General_100_CS_AS = @CorreoElectronico;";
 
                 using (SqlCommand cmd = new SqlCommand(query, cnx))
                 {

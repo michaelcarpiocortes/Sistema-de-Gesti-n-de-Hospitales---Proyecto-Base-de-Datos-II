@@ -160,7 +160,7 @@
             // txtContrasena
             // 
             this.txtContrasena.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.txtContrasena.Location = new System.Drawing.Point(12, 201);
+            this.txtContrasena.Location = new System.Drawing.Point(10, 199);
             this.txtContrasena.Name = "txtContrasena";
             this.txtContrasena.Size = new System.Drawing.Size(315, 28);
             this.txtContrasena.TabIndex = 5;
@@ -169,7 +169,7 @@
             // txtCorreoElectronico
             // 
             this.txtCorreoElectronico.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
-            this.txtCorreoElectronico.Location = new System.Drawing.Point(12, 112);
+            this.txtCorreoElectronico.Location = new System.Drawing.Point(10, 112);
             this.txtCorreoElectronico.Name = "txtCorreoElectronico";
             this.txtCorreoElectronico.Size = new System.Drawing.Size(315, 28);
             this.txtCorreoElectronico.TabIndex = 4;
@@ -179,7 +179,7 @@
             // 
             this.label.AutoSize = true;
             this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label.Location = new System.Drawing.Point(12, 159);
+            this.label.Location = new System.Drawing.Point(7, 158);
             this.label.Name = "label";
             this.label.Size = new System.Drawing.Size(124, 25);
             this.label.TabIndex = 3;
@@ -189,7 +189,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(12, 68);
+            this.label3.Location = new System.Drawing.Point(7, 68);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(189, 25);
             this.label3.TabIndex = 2;
@@ -213,7 +213,7 @@
             this.label11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
             this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(54)))), ((int)(((byte)(93)))));
-            this.label11.Location = new System.Drawing.Point(8, 39);
+            this.label11.Location = new System.Drawing.Point(9, 29);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(324, 17);
             this.label11.TabIndex = 0;

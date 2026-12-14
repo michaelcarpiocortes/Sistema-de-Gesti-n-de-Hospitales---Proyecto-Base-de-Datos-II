@@ -48,6 +48,7 @@
     <Compile Include="EPaciente.cs" />
     <Compile Include="EPagos.cs" />
     <Compile Include="ERol.cs" />
+    <Compile Include="ESesion.cs" />
     <Compile Include="ETratamiento.cs" />
     <Compile Include="EUsuario.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

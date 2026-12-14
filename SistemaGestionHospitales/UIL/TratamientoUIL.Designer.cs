@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmConsultarTratamientos));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnRegresar = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.dgvHistorialTratamientos = new System.Windows.Forms.DataGridView();
             this.cboPaciente = new System.Windows.Forms.ComboBox();
@@ -54,6 +55,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
+            this.groupBox1.Controls.Add(this.btnRegresar);
             this.groupBox1.Controls.Add(this.groupBox2);
             this.groupBox1.Controls.Add(this.cboPaciente);
             this.groupBox1.Controls.Add(this.btnConsultar);
@@ -72,6 +74,29 @@
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Informacion del paciente";
+            // 
+            // btnRegresar
+            // 
+            this.btnRegresar.BackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegresar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnRegresar.FlatAppearance.BorderSize = 2;
+            this.btnRegresar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegresar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.btnRegresar.ForeColor = System.Drawing.Color.White;
+            this.btnRegresar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegresar.Location = new System.Drawing.Point(579, 142);
+            this.btnRegresar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRegresar.Name = "btnRegresar";
+            this.btnRegresar.Padding = new System.Windows.Forms.Padding(4);
+            this.btnRegresar.Size = new System.Drawing.Size(151, 44);
+            this.btnRegresar.TabIndex = 81;
+            this.btnRegresar.Text = "Regresar";
+            this.btnRegresar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRegresar.UseVisualStyleBackColor = false;
+            this.btnRegresar.Click += new System.EventHandler(this.btnRegresar_Click);
             // 
             // groupBox2
             // 
@@ -148,9 +173,9 @@
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
             this.label9.Location = new System.Drawing.Point(6, 85);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(91, 24);
+            this.label9.Size = new System.Drawing.Size(85, 24);
             this.label9.TabIndex = 8;
-            this.label9.Text = "Hospital:";
+            this.label9.Text = "Hospital";
             // 
             // label8
             // 
@@ -167,9 +192,9 @@
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
             this.label4.Location = new System.Drawing.Point(6, 140);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(97, 24);
+            this.label4.Size = new System.Drawing.Size(91, 24);
             this.label4.TabIndex = 3;
-            this.label4.Text = "Paciente:";
+            this.label4.Text = "Paciente";
             // 
             // label1
             // 
@@ -278,5 +303,6 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.DataGridView dgvHistorialTratamientos;
+        private System.Windows.Forms.Button btnRegresar;
     }
 }

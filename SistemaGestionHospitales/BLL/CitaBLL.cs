@@ -35,5 +35,24 @@ namespace BLL
 
             return citaDAL.ConsultarCitasPorHospital(idHospital);
         }
+        public DataTable ConsultarCitasPorMedico(int idMedico)
+        {
+            if (idMedico <= 0)
+                throw new ArgumentException("Médico no válido.");
+
+            CitaDAL citaDAL = new CitaDAL();
+
+            return citaDAL.ConsultarCitasPorMedico(idMedico);
+        }
+
+        public DataTable ConsultarCitasPorPaciente(int idPaciente)
+        {
+            if (idPaciente <= 0)
+                throw new ArgumentException("Paciente no válido.");
+
+            CitaDAL citaDAL = new CitaDAL();
+
+            return citaDAL.ConsultarCitasPorPaciente(idPaciente);
+        }
     }
 }

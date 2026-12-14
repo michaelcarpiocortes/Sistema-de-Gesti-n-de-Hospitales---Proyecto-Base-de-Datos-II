@@ -94,6 +94,8 @@ namespace UIL
             dgvHistorialTratamientos.Columns["IdTratamiento"].Visible = false;
 
             // Ajustar encabezados
+            dgvHistorialTratamientos.EnableHeadersVisualStyles = false;
+            dgvHistorialTratamientos.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(23, 54, 93);
             dgvHistorialTratamientos.ColumnHeadersDefaultCellStyle.Font =
             new Font("Segoe UI", 10, FontStyle.Bold);
             // Llenar ancho
@@ -107,7 +109,7 @@ namespace UIL
         {
             TraerTratamientosPorPaciente(
          Convert.ToInt32(cboPaciente.SelectedValue));
-            limpiar();
+           
         }
         public void limpiar()
         {
@@ -116,8 +118,10 @@ namespace UIL
             dgvHistorialTratamientos.DataSource = null; 
 
         }
-     
 
-        
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

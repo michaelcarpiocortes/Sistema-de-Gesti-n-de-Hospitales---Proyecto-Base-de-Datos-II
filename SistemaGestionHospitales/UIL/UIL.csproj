@@ -68,6 +68,12 @@
     <Compile Include="CitaUIL.Designer.cs">
       <DependentUpon>CitaUIL.cs</DependentUpon>
     </Compile>
+    <Compile Include="ConsultarMisCitasUIL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConsultarMisCitasUIL.Designer.cs">
+      <DependentUpon>ConsultarMisCitasUIL.cs</DependentUpon>
+    </Compile>
     <Compile Include="ConsusltarCitasUIL.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -126,6 +132,9 @@
     </Compile>
     <EmbeddedResource Include="CitaUIL.resx">
       <DependentUpon>CitaUIL.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConsultarMisCitasUIL.resx">
+      <DependentUpon>ConsultarMisCitasUIL.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ConsusltarCitasUIL.resx">
       <DependentUpon>ConsusltarCitasUIL.cs</DependentUpon>

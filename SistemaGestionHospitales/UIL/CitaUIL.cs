@@ -27,12 +27,13 @@ namespace UIL
 
         private void FrmAgregarCita_Load(object sender, EventArgs e)
         {
+            dtpFecha.MinDate = DateTime.Today;
             cboHospitales.DataSource = hospitalBLL.ObtenerHospitalesCombo();
             cboHospitales.DisplayMember = "Nombre";
             cboHospitales.ValueMember = "IdHospital";
             cboHospitales.SelectedIndex = -1;
             cboHospitales.Text = "Seleccione un Hospital";
-
+            
 
         }
 
@@ -85,17 +86,19 @@ namespace UIL
                                     MessageBoxIcon.Warning);
                     return;
                 }
-                if (cboMedico.SelectedValue == null || cboMedico.SelectedValue is DataRowView)
+                
+                if (cboPaciente.SelectedValue == null || cboPaciente.SelectedValue is DataRowView)
                 {
-                    MessageBox.Show("Selecciona un Medico del listado primero.",
+                    MessageBox.Show("Selecciona un Paciente del listado primero.",
                                     "Aviso",
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                     return;
                 }
-                if (cboPaciente.SelectedValue == null || cboPaciente.SelectedValue is DataRowView)
+        
+                if (cboMedico.SelectedValue == null || cboMedico.SelectedValue is DataRowView)
                 {
-                    MessageBox.Show("Selecciona un Paciente del listado primero.",
+                    MessageBox.Show("Selecciona un Medico del listado primero.",
                                     "Aviso",
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
@@ -154,23 +157,27 @@ namespace UIL
             dtpFecha.Value = DateTime.Today;
             cboHora.SelectedIndex = -1;
             txtDiagnostico.Text = "";
+            cboHospitales.SelectedIndex = -1;
+            cboHospitales.Text = "Seleccione un Hospital";
 
 
         }
 
+  
+      
         private void CargarHorasDisponibles()
         {
-            /* if (cboMedico.SelectedValue == null ||
-                 cboMedico.SelectedValue is DataRowView)
-             {
-                 cboHora.DataSource = null;
-                 return;
-             }*/
-
             DateTime fecha = dtpFecha.Value.Date;
 
             cboHora.DataSource = null;
             cboHora.Items.Clear();
+            cboHora.Text = "Seleccione una hora";
+
+            if (cboMedico.SelectedValue == null ||
+                cboMedico.SelectedValue is DataRowView)
+            {
+                return;
+            }
 
             if (fecha.DayOfWeek == DayOfWeek.Saturday ||
                 fecha.DayOfWeek == DayOfWeek.Sunday)
@@ -187,30 +194,11 @@ namespace UIL
             cboHora.DisplayMember = "Hora";
             cboHora.ValueMember = "Hora";
             cboHora.SelectedIndex = -1;
-            cboHora.Text = "Seleccione una hora";
-        }
-        private void dtpFecha_ValueChanged(object sender, EventArgs e)
-        {
-            if (dtpFecha.Value.Date < DateTime.Today)
-            {
-                MessageBox.Show(
-                    "No puede seleccionar una fecha anterior al día de hoy.",
-                    "Fecha inválida",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
 
-                dtpFecha.Value = DateTime.Today;
-            }
-            if (cboMedico.SelectedValue == null ||
-                cboMedico.SelectedValue is DataRowView)
-            {
-                return;
-            }
-
-            CargarHorasDisponibles();
+            cboHora.Text = dt.Rows.Count > 0
+                ? "Seleccione una hora"
+                : "No hay horarios disponibles";
         }
-     
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
@@ -219,13 +207,13 @@ namespace UIL
 
         private void cboMedico_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cboMedico.SelectedValue == null ||
+          if (cboMedico.SelectedValue == null ||
         cboMedico.SelectedValue is DataRowView)
-            {
-                return;
-            }
+    {
+        return;
+    }
 
-            CargarHorasDisponibles();
+    CargarHorasDisponibles();
         }
 
    
@@ -271,6 +259,31 @@ namespace UIL
             {
                 txtDiagnostico.Focus();
             }
+        }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void dtpFecha_ValueChanged_1(object sender, EventArgs e)
+        {
+
+            if (dtpFecha.Value.Date < DateTime.Today)
+            {
+                MessageBox.Show(
+                    "No puede seleccionar una fecha anterior al día de hoy.",
+                    "Fecha inválida",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                dtpFecha.Value = DateTime.Today;
+                return;
+            }
+
+            CargarHorasDisponibles();
+
         }
     }
 

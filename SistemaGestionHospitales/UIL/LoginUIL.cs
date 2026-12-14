@@ -1,7 +1,8 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using BLL;
 using EDL;
-using BLL;
+using SistemaGestionHospitales;
+using System;
+using System.Windows.Forms;
 
 
 namespace UIL
@@ -45,6 +46,7 @@ namespace UIL
                 }
 
                 UsuarioAutenticado = usuario;
+                Sesion.UsuarioActual = usuario;
 
                 MessageBox.Show(
                     "Inicio de sesión exitoso. Bienvenido " + usuario.NombreUsuario,
@@ -53,8 +55,15 @@ namespace UIL
                     MessageBoxIcon.Information
                 );
 
-                this.DialogResult = DialogResult.OK;
-                this.Close();
+                this.Hide();
+
+                FrmMenuPrincipal menu = new FrmMenuPrincipal();
+                menu.ShowDialog();
+
+                this.Show();
+                txtContrasena.Clear();
+                txtCorreoElectronico.Clear();
+                txtCorreoElectronico.Focus();
             }
             catch (Exception ex)
             {

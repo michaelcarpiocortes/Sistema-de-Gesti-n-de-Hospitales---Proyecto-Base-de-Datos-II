@@ -70,7 +70,7 @@ namespace UIL
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
                 }
-               
+                limpiar();
             }
             catch (Exception ex)
             {
@@ -83,7 +83,7 @@ namespace UIL
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Guardar();
-            limpiar();
+         
         }
         public void limpiar()
         {
@@ -95,8 +95,10 @@ namespace UIL
             txtTelefono.Text = "";
             txtCorreoElectronico.Text = "";
             txtEspecialidad.Text = "";
-            
-        
+            cboHospitales.SelectedIndex = -1;
+            cboHospitales.Text = "Seleccione un Hospital";
+
+
 
         }
 
@@ -196,6 +198,11 @@ namespace UIL
                 if (!string.IsNullOrWhiteSpace(txtCorreoElectronico.Text))
                     btnRegistrar.Focus();
             }
+        }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

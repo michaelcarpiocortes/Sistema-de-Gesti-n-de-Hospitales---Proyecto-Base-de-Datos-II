@@ -11,12 +11,12 @@ using System.Windows.Forms;
 
 namespace UIL
 {
-    public partial class ConsusltarCitasUIL : Form
+    public partial class FrmConsultarCitas : Form
     {
         HospitalBLL hospitalBLL = new HospitalBLL();
         CitaBLL citaBLL = new CitaBLL();
 
-        public ConsusltarCitasUIL()
+        public FrmConsultarCitas()
         {
             InitializeComponent();
 
@@ -51,6 +51,9 @@ namespace UIL
             dgvConsultarMisCitas.Columns["Diagnostico"].Width = 200;
             dgvConsultarMisCitas.Columns["Paciente"].Width = 280;
 
+
+            dgvConsultarMisCitas.EnableHeadersVisualStyles = false;
+            dgvConsultarMisCitas.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(23, 56, 95);
             dgvConsultarMisCitas.ColumnHeadersDefaultCellStyle.Font =
             new Font("Segoe UI", 10, FontStyle.Bold);
             // Llenar ancho
@@ -59,6 +62,11 @@ namespace UIL
             dgvConsultarMisCitas.DefaultCellStyle.Font =
             new Font("Segoe UI", 8);
             dgvConsultarMisCitas.ScrollBars = ScrollBars.Both;
+        }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -275,8 +275,12 @@ namespace UIL
                 DataGridViewContentAlignment.MiddleCenter;
 
             // Ajustar encabezados
+            dgvUsuarios.EnableHeadersVisualStyles = false;
+            dgvUsuarios.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(23, 54, 93);
             dgvUsuarios.ColumnHeadersDefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
+
+
             dgvUsuarios.ColumnHeadersDefaultCellStyle.Font =
                new Font("Segoe UI", 10, FontStyle.Bold);
 
@@ -469,6 +473,11 @@ namespace UIL
             cboPaciente.SelectedIndex = -1;
             cboPaciente.Text = "Paciente";
             cboPaciente.Enabled = false;
+        }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

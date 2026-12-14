@@ -1,6 +1,6 @@
 ﻿namespace UIL
 {
-    partial class ConsusltarCitasUIL
+    partial class FrmConsultarCitas
     {
         /// <summary>
         /// Required designer variable.
@@ -28,8 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ConsusltarCitasUIL));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmConsultarCitas));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnRegresar = new System.Windows.Forms.Button();
             this.dgvConsultarMisCitas = new System.Windows.Forms.DataGridView();
             this.btnCargarCitas = new System.Windows.Forms.Button();
             this.cboHospitales = new System.Windows.Forms.ComboBox();
@@ -49,6 +50,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
+            this.groupBox1.Controls.Add(this.btnRegresar);
             this.groupBox1.Controls.Add(this.dgvConsultarMisCitas);
             this.groupBox1.Controls.Add(this.btnCargarCitas);
             this.groupBox1.Controls.Add(this.cboHospitales);
@@ -65,15 +67,38 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Consulta de citas";
             // 
+            // btnRegresar
+            // 
+            this.btnRegresar.BackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegresar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnRegresar.FlatAppearance.BorderSize = 2;
+            this.btnRegresar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegresar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.btnRegresar.ForeColor = System.Drawing.Color.White;
+            this.btnRegresar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegresar.Location = new System.Drawing.Point(862, 82);
+            this.btnRegresar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRegresar.Name = "btnRegresar";
+            this.btnRegresar.Padding = new System.Windows.Forms.Padding(4);
+            this.btnRegresar.Size = new System.Drawing.Size(151, 44);
+            this.btnRegresar.TabIndex = 82;
+            this.btnRegresar.Text = "Regresar";
+            this.btnRegresar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRegresar.UseVisualStyleBackColor = false;
+            this.btnRegresar.Click += new System.EventHandler(this.btnRegresar_Click);
+            // 
             // dgvConsultarMisCitas
             // 
             this.dgvConsultarMisCitas.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
             this.dgvConsultarMisCitas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvConsultarMisCitas.Location = new System.Drawing.Point(12, 212);
+            this.dgvConsultarMisCitas.Location = new System.Drawing.Point(12, 172);
             this.dgvConsultarMisCitas.Name = "dgvConsultarMisCitas";
             this.dgvConsultarMisCitas.RowHeadersWidth = 51;
             this.dgvConsultarMisCitas.RowTemplate.Height = 24;
-            this.dgvConsultarMisCitas.Size = new System.Drawing.Size(1105, 215);
+            this.dgvConsultarMisCitas.Size = new System.Drawing.Size(1105, 255);
             this.dgvConsultarMisCitas.TabIndex = 77;
             // 
             // btnCargarCitas
@@ -164,7 +189,7 @@
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(501, 45);
             this.lblTitulo.TabIndex = 3;
-            this.lblTitulo.Text = "Consultar Citas por Hospital";
+            this.lblTitulo.Text = "Consultar Citas por Hospital\r\n";
             // 
             // pictureBox1
             // 
@@ -186,15 +211,16 @@
             this.panel2.Size = new System.Drawing.Size(2, 92);
             this.panel2.TabIndex = 0;
             // 
-            // ConsusltarMisCItasUIL
+            // FrmConsultarCitas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1203, 675);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.panel1);
-            this.Name = "ConsusltarMisCItasUIL";
-            this.Text = "Consusltar CItas";
+            this.Name = "FrmConsultarCitas";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Consusltar Citas";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvConsultarMisCitas)).EndInit();
@@ -218,5 +244,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridView dgvConsultarMisCitas;
+        private System.Windows.Forms.Button btnRegresar;
     }
 }
