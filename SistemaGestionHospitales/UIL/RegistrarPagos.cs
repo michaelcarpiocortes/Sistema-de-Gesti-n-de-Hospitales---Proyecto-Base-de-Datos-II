@@ -75,13 +75,13 @@ namespace UIL
 
             cargandoPacientes = false;
 
-            dgvHistorialPagosPendientes.DataSource = null;
+            dgvHistorialPagos.DataSource = null;
         }
         public void TraerPagosPendientes(int idPaciente)
         {
             if (cboPaciente.SelectedIndex == -1)
             {
-                dgvHistorialPagosPendientes.DataSource = null;
+                dgvHistorialPagos.DataSource = null;
                 return;
             }
 
@@ -114,7 +114,7 @@ namespace UIL
             // VALIDAR SI HAY RESULTADOS
             if (dt.Rows.Count == 0)
             {
-                dgvHistorialPagosPendientes.DataSource = null;
+                dgvHistorialPagos.DataSource = null;
 
                 MessageBox.Show("El paciente no tiene tratamientos pendientes registrados.",
                                 "Información",
@@ -124,27 +124,30 @@ namespace UIL
             }
 
 
-            dgvHistorialPagosPendientes.DataSource = dt;
+            dgvHistorialPagos.DataSource = dt;
 
   ;
             // Nombres de columnas
          
-            dgvHistorialPagosPendientes.Columns["IdTratamiento"].Visible = false;
-            dgvHistorialPagosPendientes.Columns["Paciente"].HeaderText = "Nombre del paciente";
-            dgvHistorialPagosPendientes.Columns["Descripcion"].HeaderText = "Tratamiento";
-            dgvHistorialPagosPendientes.Columns["Costo"].HeaderText = "Costo total (₡)";
-            dgvHistorialPagosPendientes.Columns["TotalPagado"].HeaderText = "Total pagado (₡)";
-            dgvHistorialPagosPendientes.Columns["SaldoPendiente"].HeaderText = "Saldo pendiente (₡)";
+            dgvHistorialPagos.Columns["IdTratamiento"].Visible = false;
+            dgvHistorialPagos.Columns["Paciente"].HeaderText = "Nombre del paciente";
+            dgvHistorialPagos.Columns["Descripcion"].HeaderText = "Tratamiento";
+            dgvHistorialPagos.Columns["Costo"].HeaderText = "Costo total (₡)";
+            dgvHistorialPagos.Columns["TotalPagado"].HeaderText = "Total pagado (₡)";
+            dgvHistorialPagos.Columns["SaldoPendiente"].HeaderText = "Saldo pendiente (₡)";
 
             // Ajustar encabezados
-            dgvHistorialPagosPendientes.ColumnHeadersDefaultCellStyle.Font =
+
+            dgvHistorialPagos.EnableHeadersVisualStyles = false;
+            dgvHistorialPagos.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(23, 54, 93);
+            dgvHistorialPagos.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 10, FontStyle.Bold);
 
             // Llenar ancho
-            dgvHistorialPagosPendientes.AutoSizeColumnsMode =
+            dgvHistorialPagos.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
-            dgvHistorialPagosPendientes.DefaultCellStyle.Font =
+            dgvHistorialPagos.DefaultCellStyle.Font =
                 new Font("Segoe UI", 8);
         }
 
@@ -167,10 +170,10 @@ namespace UIL
                 return;
 
             IdTratamientoSeleccionado = Convert.ToInt32(
-                dgvHistorialPagosPendientes.Rows[e.RowIndex].Cells["IdTratamiento"].Value);
+                dgvHistorialPagos.Rows[e.RowIndex].Cells["IdTratamiento"].Value);
 
             SaldoPendienteSeleccionado = Convert.ToDecimal(
-                dgvHistorialPagosPendientes.Rows[e.RowIndex].Cells["SaldoPendiente"].Value);
+                dgvHistorialPagos.Rows[e.RowIndex].Cells["SaldoPendiente"].Value);
         }
         public void Guardar()
         {
@@ -230,13 +233,14 @@ namespace UIL
                 MessageBox.Show(ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+            limpiar();
         }
 
         public void limpiar()
         {
             cboHospitales.Text = "Seleccione un Hospital";
             cboPaciente.SelectedIndex = -1;
-            dgvHistorialPagosPendientes.DataSource = null;
+            dgvHistorialPagos.DataSource = null;
             txtMonto.Text = "";
             cboMetodoPago.SelectedIndex = -1;
         }
@@ -249,6 +253,11 @@ namespace UIL
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             limpiar();
+        }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

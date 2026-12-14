@@ -35,7 +35,7 @@
             this.lblTitulo = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.btnLimpiar = new System.Windows.Forms.Button();
+            this.btnRegresar = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.cboHospitales = new System.Windows.Forms.ComboBox();
@@ -121,7 +121,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
-            this.groupBox1.Controls.Add(this.btnLimpiar);
+            this.groupBox1.Controls.Add(this.btnRegresar);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.cboHospitales);
@@ -152,23 +152,28 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Informacion del paciente";
             // 
-            // btnLimpiar
+            // btnRegresar
             // 
-            this.btnLimpiar.BackColor = System.Drawing.Color.Gray;
-            this.btnLimpiar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLimpiar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btnLimpiar.FlatAppearance.BorderSize = 2;
-            this.btnLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLimpiar.ForeColor = System.Drawing.Color.White;
-            this.btnLimpiar.Location = new System.Drawing.Point(766, 362);
-            this.btnLimpiar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(151, 44);
-            this.btnLimpiar.TabIndex = 75;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = false;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
+            this.btnRegresar.BackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegresar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnRegresar.FlatAppearance.BorderSize = 2;
+            this.btnRegresar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegresar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.btnRegresar.ForeColor = System.Drawing.Color.White;
+            this.btnRegresar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegresar.Location = new System.Drawing.Point(773, 362);
+            this.btnRegresar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRegresar.Name = "btnRegresar";
+            this.btnRegresar.Padding = new System.Windows.Forms.Padding(4);
+            this.btnRegresar.Size = new System.Drawing.Size(151, 44);
+            this.btnRegresar.TabIndex = 85;
+            this.btnRegresar.Text = "Regresar";
+            this.btnRegresar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRegresar.UseVisualStyleBackColor = false;
+            this.btnRegresar.Click += new System.EventHandler(this.btnRegresar_Click);
             // 
             // label7
             // 
@@ -210,9 +215,9 @@
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(8, 93);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(97, 24);
+            this.label4.Size = new System.Drawing.Size(91, 24);
             this.label4.TabIndex = 71;
-            this.label4.Text = "Hospital :";
+            this.label4.Text = "Hospital ";
             // 
             // btnRegistrar
             // 
@@ -223,7 +228,7 @@
             this.btnRegistrar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
             this.btnRegistrar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(72)))));
             this.btnRegistrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRegistrar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRegistrar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
             this.btnRegistrar.ForeColor = System.Drawing.Color.White;
             this.btnRegistrar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRegistrar.Location = new System.Drawing.Point(942, 362);
@@ -255,12 +260,12 @@
             this.dtpFechaNacimiento.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpFechaNacimiento.Location = new System.Drawing.Point(251, 319);
             this.dtpFechaNacimiento.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.dtpFechaNacimiento.MaxDate = new System.DateTime(2026, 11, 3, 0, 0, 0, 0);
+            this.dtpFechaNacimiento.MaxDate = new System.DateTime(2026, 12, 3, 21, 58, 26, 0);
             this.dtpFechaNacimiento.MinDate = new System.DateTime(1910, 1, 1, 0, 0, 0, 0);
             this.dtpFechaNacimiento.Name = "dtpFechaNacimiento";
             this.dtpFechaNacimiento.Size = new System.Drawing.Size(306, 30);
             this.dtpFechaNacimiento.TabIndex = 28;
-            this.dtpFechaNacimiento.Value = new System.DateTime(2026, 11, 3, 0, 0, 0, 0);
+            this.dtpFechaNacimiento.Value = new System.DateTime(2026, 12, 3, 0, 0, 0, 0);
             this.dtpFechaNacimiento.KeyDown += new System.Windows.Forms.KeyEventHandler(this.dtpFechaNacimiento_KeyDown);
             // 
             // cboGenero
@@ -321,9 +326,9 @@
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(674, 190);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(105, 24);
+            this.label3.Size = new System.Drawing.Size(99, 24);
             this.label3.TabIndex = 22;
-            this.label3.Text = "Direccion:";
+            this.label3.Text = "Direccion";
             // 
             // label2
             // 
@@ -331,9 +336,9 @@
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(674, 138);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(99, 24);
+            this.label2.Size = new System.Drawing.Size(93, 24);
             this.label2.TabIndex = 21;
-            this.label2.Text = "Telefono:";
+            this.label2.Text = "Telefono";
             // 
             // label1
             // 
@@ -341,9 +346,9 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(674, 85);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(86, 24);
+            this.label1.Size = new System.Drawing.Size(80, 24);
             this.label1.TabIndex = 20;
-            this.label1.Text = "Genero:";
+            this.label1.Text = "Genero";
             // 
             // label
             // 
@@ -351,9 +356,9 @@
             this.label.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label.Location = new System.Drawing.Point(8, 326);
             this.label.Name = "label";
-            this.label.Size = new System.Drawing.Size(213, 24);
+            this.label.Size = new System.Drawing.Size(207, 24);
             this.label.TabIndex = 19;
-            this.label.Text = "Fecha de nacimiento:";
+            this.label.Text = "Fecha de nacimiento";
             // 
             // lblSegundoApellido
             // 
@@ -361,9 +366,9 @@
             this.lblSegundoApellido.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSegundoApellido.Location = new System.Drawing.Point(8, 268);
             this.lblSegundoApellido.Name = "lblSegundoApellido";
-            this.lblSegundoApellido.Size = new System.Drawing.Size(184, 24);
+            this.lblSegundoApellido.Size = new System.Drawing.Size(178, 24);
             this.lblSegundoApellido.TabIndex = 18;
-            this.lblSegundoApellido.Text = "Segundo Apellido:";
+            this.lblSegundoApellido.Text = "Segundo Apellido";
             // 
             // lblPrimerApellido
             // 
@@ -371,9 +376,9 @@
             this.lblPrimerApellido.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPrimerApellido.Location = new System.Drawing.Point(8, 210);
             this.lblPrimerApellido.Name = "lblPrimerApellido";
-            this.lblPrimerApellido.Size = new System.Drawing.Size(160, 24);
+            this.lblPrimerApellido.Size = new System.Drawing.Size(154, 24);
             this.lblPrimerApellido.TabIndex = 17;
-            this.lblPrimerApellido.Text = "Primer Apellido:";
+            this.lblPrimerApellido.Text = "Primer Apellido";
             // 
             // lblNombre
             // 
@@ -381,9 +386,9 @@
             this.lblNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNombre.Location = new System.Drawing.Point(8, 151);
             this.lblNombre.Name = "lblNombre";
-            this.lblNombre.Size = new System.Drawing.Size(91, 24);
+            this.lblNombre.Size = new System.Drawing.Size(85, 24);
             this.lblNombre.TabIndex = 16;
-            this.lblNombre.Text = "Nombre:";
+            this.lblNombre.Text = "Nombre";
             // 
             // FrmAgregarPacientes
             // 
@@ -436,6 +441,6 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Button btnLimpiar;
+        private System.Windows.Forms.Button btnRegresar;
     }
 }

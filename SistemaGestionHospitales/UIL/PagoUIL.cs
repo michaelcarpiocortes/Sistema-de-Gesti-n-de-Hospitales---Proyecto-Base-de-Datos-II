@@ -102,8 +102,10 @@ namespace UIL
             dgvHistorialPagosPendientes.Columns["SaldoPendiente"].HeaderText = "Saldo pendiente (₡)";
 
             // Ajustar encabezados
+            dgvHistorialPagosPendientes.EnableHeadersVisualStyles = false;
+            dgvHistorialPagosPendientes.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(23, 54, 93);
             dgvHistorialPagosPendientes.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 12, FontStyle.Bold);
+                new Font("Segoe UI", 8, FontStyle.Bold);
 
             // Llenar ancho
             dgvHistorialPagosPendientes.AutoSizeColumnsMode =
@@ -117,6 +119,7 @@ namespace UIL
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             TraerPagosPendientes(Convert.ToInt32(cboPaciente.SelectedValue));
+            
 
         }
         public void limpiar()
@@ -127,9 +130,9 @@ namespace UIL
 
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void btnRegresar_Click(object sender, EventArgs e)
         {
-            limpiar();
+            this.Close();
         }
     }
 }

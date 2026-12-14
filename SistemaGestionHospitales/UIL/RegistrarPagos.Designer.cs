@@ -30,14 +30,14 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmRegistrarPagos));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.btnRegresar = new System.Windows.Forms.Button();
             this.txtMonto = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.btnLimpiar = new System.Windows.Forms.Button();
             this.cboMetodoPago = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.btnPagar = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.dgvHistorialPagosPendientes = new System.Windows.Forms.DataGridView();
+            this.dgvHistorialPagos = new System.Windows.Forms.DataGridView();
             this.cboPaciente = new System.Windows.Forms.ComboBox();
             this.cboHospitales = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
@@ -51,7 +51,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvHistorialPagosPendientes)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHistorialPagos)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -59,9 +59,9 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
+            this.groupBox1.Controls.Add(this.btnRegresar);
             this.groupBox1.Controls.Add(this.txtMonto);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.btnLimpiar);
             this.groupBox1.Controls.Add(this.cboMetodoPago);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.btnPagar);
@@ -83,6 +83,29 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Informacion del paciente";
             // 
+            // btnRegresar
+            // 
+            this.btnRegresar.BackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegresar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnRegresar.FlatAppearance.BorderSize = 2;
+            this.btnRegresar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Gray;
+            this.btnRegresar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegresar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.btnRegresar.ForeColor = System.Drawing.Color.White;
+            this.btnRegresar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRegresar.Location = new System.Drawing.Point(675, 398);
+            this.btnRegresar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRegresar.Name = "btnRegresar";
+            this.btnRegresar.Padding = new System.Windows.Forms.Padding(4);
+            this.btnRegresar.Size = new System.Drawing.Size(151, 44);
+            this.btnRegresar.TabIndex = 86;
+            this.btnRegresar.Text = "Regresar";
+            this.btnRegresar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRegresar.UseVisualStyleBackColor = false;
+            this.btnRegresar.Click += new System.EventHandler(this.btnRegresar_Click);
+            // 
             // txtMonto
             // 
             this.txtMonto.Location = new System.Drawing.Point(200, 334);
@@ -99,24 +122,6 @@
             this.label3.Size = new System.Drawing.Size(68, 24);
             this.label3.TabIndex = 84;
             this.label3.Text = "Monto";
-            // 
-            // btnLimpiar
-            // 
-            this.btnLimpiar.BackColor = System.Drawing.Color.Gray;
-            this.btnLimpiar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLimpiar.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btnLimpiar.FlatAppearance.BorderSize = 2;
-            this.btnLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnLimpiar.ForeColor = System.Drawing.Color.White;
-            this.btnLimpiar.Location = new System.Drawing.Point(649, 396);
-            this.btnLimpiar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(151, 44);
-            this.btnLimpiar.TabIndex = 77;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = false;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // cboMetodoPago
             // 
@@ -147,7 +152,7 @@
             this.btnPagar.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
             this.btnPagar.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(72)))));
             this.btnPagar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPagar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPagar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
             this.btnPagar.ForeColor = System.Drawing.Color.White;
             this.btnPagar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPagar.Location = new System.Drawing.Point(844, 396);
@@ -163,7 +168,7 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.dgvHistorialPagosPendientes);
+            this.groupBox2.Controls.Add(this.dgvHistorialPagos);
             this.groupBox2.Location = new System.Drawing.Point(11, 196);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(1115, 123);
@@ -173,18 +178,18 @@
             // 
             // dgvHistorialPagosPendientes
             // 
-            this.dgvHistorialPagosPendientes.AllowUserToAddRows = false;
-            this.dgvHistorialPagosPendientes.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvHistorialPagosPendientes.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
-            this.dgvHistorialPagosPendientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvHistorialPagosPendientes.Location = new System.Drawing.Point(6, 34);
-            this.dgvHistorialPagosPendientes.Name = "dgvHistorialPagosPendientes";
-            this.dgvHistorialPagosPendientes.RowHeadersWidth = 51;
-            this.dgvHistorialPagosPendientes.RowTemplate.Height = 24;
-            this.dgvHistorialPagosPendientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvHistorialPagosPendientes.Size = new System.Drawing.Size(1103, 83);
-            this.dgvHistorialPagosPendientes.TabIndex = 0;
-            this.dgvHistorialPagosPendientes.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHistorialPagosPendientes_CellContentClick);
+            this.dgvHistorialPagos.AllowUserToAddRows = false;
+            this.dgvHistorialPagos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvHistorialPagos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(246)))));
+            this.dgvHistorialPagos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvHistorialPagos.Location = new System.Drawing.Point(6, 34);
+            this.dgvHistorialPagos.Name = "dgvHistorialPagosPendientes";
+            this.dgvHistorialPagos.RowHeadersWidth = 51;
+            this.dgvHistorialPagos.RowTemplate.Height = 24;
+            this.dgvHistorialPagos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvHistorialPagos.Size = new System.Drawing.Size(1103, 83);
+            this.dgvHistorialPagos.TabIndex = 0;
+            this.dgvHistorialPagos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHistorialPagosPendientes_CellContentClick);
             // 
             // cboPaciente
             // 
@@ -319,7 +324,7 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvHistorialPagosPendientes)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHistorialPagos)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -331,9 +336,8 @@
 
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.DataGridView dgvHistorialPagosPendientes;
+        private System.Windows.Forms.DataGridView dgvHistorialPagos;
         private System.Windows.Forms.ComboBox cboPaciente;
-        private System.Windows.Forms.Button btnLimpiar;
         private System.Windows.Forms.Button btnPagar;
         private System.Windows.Forms.ComboBox cboHospitales;
         private System.Windows.Forms.Label label9;
@@ -349,5 +353,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cboMetodoPago;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button btnRegresar;
     }
 }

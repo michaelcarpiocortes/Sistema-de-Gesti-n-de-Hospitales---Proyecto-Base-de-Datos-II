@@ -16,15 +16,15 @@ namespace UIL
     public partial class FrmAgregarPacientes : Form
     {
         public EPaciente ePaciente;
-        public PacienteBLL _PacienteBLL=  new PacienteBLL();
+        public PacienteBLL _PacienteBLL = new PacienteBLL();
         private HospitalBLL hospitalBLL = new HospitalBLL();
 
         public FrmAgregarPacientes()
-        
+
         {
             InitializeComponent();
         }
-       public void Guardar()
+        public void Guardar()
         {
             try
             {
@@ -82,7 +82,8 @@ namespace UIL
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 }
-                
+                limpiar();
+
             }
             catch (Exception ex)
             {
@@ -92,17 +93,18 @@ namespace UIL
             }
         }
 
-        
+
 
         private void FrmAgregarPacientes_Load(object sender, EventArgs e)
         {
+            dtpFechaNacimiento.MaxDate = DateTime.Today;
             //LLenas cboHospitales
             cboHospitales.DataSource = hospitalBLL.ObtenerHospitalesCombo();
             cboHospitales.DisplayMember = "Nombre";
             cboHospitales.ValueMember = "IdHospital";
             cboHospitales.SelectedIndex = -1;
             cboHospitales.Text = "Seleccione un Hospital";
-    
+
             //Llenar cboGenero
             cboGenero.DataSource = _PacienteBLL.ObtenerGeneros();
             cboGenero.DisplayMember = "Genero";
@@ -117,12 +119,13 @@ namespace UIL
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
             Guardar();
-            
+
+
         }
 
         public void limpiar()
         {
-            cboHospitales.SelectedIndex = -1;
+
             cboGenero.SelectedIndex = -1;
             txtNombre.Text = "";
             txtPrimerApellido.Text = "";
@@ -130,6 +133,8 @@ namespace UIL
             txtTelefono.Text = "";
             txtDireccion.Text = "";
             dtpFechaNacimiento.Value = DateTime.Today;
+            cboHospitales.SelectedIndex = -1;
+            cboHospitales.Text = "Seleccione un Hospital";
 
         }
 
@@ -233,6 +238,13 @@ namespace UIL
                 e.Handled = true;
             }
         }
+
+        private void btnRegresar_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+    
     }
     
 }
